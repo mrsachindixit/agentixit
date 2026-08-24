@@ -83,10 +83,10 @@ Follow the modules in order — each one builds on the previous. The arc moves f
 | [2.2_image_analysis.py](module02_basics/2.2_image_analysis.py) | Multi-modal input: pass an image to a vision-capable LLM |
 | [2.3_chat_obj_tool_single.py](module02_basics/2.3_chat_obj_tool_single.py) | `model.bind_tools([...])` — single tool, same loop as `1.3` but framework-native |
 | [2.4_chat_obj_tool_multi.py](module02_basics/2.4_chat_obj_tool_multi.py) | Multiple tools bound to the model; LangChain handles the dispatch loop |
-| [2.7_cot_fewshot_self_consistency.py](module02_basics/2.7_cot_fewshot_self_consistency.py) | Zero-shot CoT, few-shot CoT, and self-consistency voting on the same problem |
-| [2.8_structured_output_response.py](module02_basics/2.8_structured_output_response.py) | Enforce a Pydantic schema on the LLM **response** — three approaches, including retry-on-format-error |
 | [2.5_reasoning_models.py](module02_basics/2.5_reasoning_models.py) | Standard model vs reasoning model on the same puzzle, side by side |
 | [2.6_responses_api.py](module02_basics/2.6_responses_api.py) | Stateless Chat Completions vs the stateful Responses API |
+| [2.7_cot_fewshot_self_consistency.py](module02_basics/2.7_cot_fewshot_self_consistency.py) | Zero-shot CoT, few-shot CoT, and self-consistency voting on the same problem |
+| [2.8_structured_output_response.py](module02_basics/2.8_structured_output_response.py) | Enforce a Pydantic schema on the LLM **response** — three approaches, including retry-on-format-error |
 
 ---
 
@@ -110,16 +110,16 @@ Follow the modules in order — each one builds on the previous. The arc moves f
 | [3.13_agent_tools_with_tool_seq.py](module03_langchain/3.13_agent_tools_with_tool_seq.py) | Tools that themselves trigger further tool calls (tool chaining) |
 | [3.14_multi_tool_orchestration.py](module03_langchain/3.14_multi_tool_orchestration.py) | Parallel and conditional tool fan-out in a single agent run |
 | [3.15_langgraph_coordinator.py](module03_langchain/3.15_langgraph_coordinator.py) | LangGraph coordinator node that routes to worker subgraphs |
+| [3.16_lg_pause_resume_hitl.py](module03_langchain/3.16_lg_pause_resume_hitl.py) | LangGraph `interrupt`: pause mid-graph for human approval, then resume |
+| [3.17_lg_functional_api.py](module03_langchain/3.17_lg_functional_api.py) | The same graph written twice — StateGraph vs the functional `@task` API |
+| [3.18_deep_agents.py](module03_langchain/3.18_deep_agents.py) | Deep agent with a durable plan file it can re-read across steps |
+| [3.19_agentic_rag.py](module03_langchain/3.19_agentic_rag.py) | RAG where the agent decides whether and what to retrieve |
 | [3.20_advanced_rag_query_rewrite_rerank.py](module03_langchain/3.20_advanced_rag_query_rewrite_rerank.py) | Advanced RAG: query rewrite, rerank (heuristic), and grounded answer synthesis |
 | [3.21_rag_cross_encoder_rerank.py](module03_langchain/3.21_rag_cross_encoder_rerank.py) | Two-stage retrieval: bi-encoder for recall + real cross-encoder for precision |
 | [3.22_rag_hyde_multiquery.py](module03_langchain/3.22_rag_hyde_multiquery.py) | Query rewriting techniques: HyDE, multi-query expansion, decomposition, step-back |
 | [3.23_mixture_of_agents.py](module03_langchain/3.23_mixture_of_agents.py) | Mixture-of-Agents: parallel proposers + aggregator synthesises a robust answer |
 | [3.24_multi_agent_deadlock_safety.py](module03_langchain/3.24_multi_agent_deadlock_safety.py) | Hop limits, cycle detection, watchdog — prevent multi-agent runaway |
 | [3.25_critic_refiner_loop.py](module03_langchain/3.25_critic_refiner_loop.py) | Critic-refiner **loop** with rubric scores and an iteration budget (vs. one-shot review in `3.4`) |
-| [3.16_lg_pause_resume_hitl.py](module03_langchain/3.16_lg_pause_resume_hitl.py) | LangGraph `interrupt`: pause mid-graph for human approval, then resume |
-| [3.17_lg_functional_api.py](module03_langchain/3.17_lg_functional_api.py) | The same graph written twice — StateGraph vs the functional `@task` API |
-| [3.18_deep_agents.py](module03_langchain/3.18_deep_agents.py) | Deep agent with a durable plan file it can re-read across steps |
-| [3.19_agentic_rag.py](module03_langchain/3.19_agentic_rag.py) | RAG where the agent decides whether and what to retrieve |
 | [3.26_handoff_envelope_validation.py](module03_langchain/3.26_handoff_envelope_validation.py) | Validating inter-agent handoff envelopes before acting on them |
 
 ---
@@ -175,10 +175,10 @@ Follow the modules in order — each one builds on the previous. The arc moves f
 | [6.2_mcp_client.py](module06_enterprise/6.2_mcp_client.py) | HTTP client that calls the `6.1` server's tools and reads its resources |
 | [6.3_mcp_sdk_server.py](module06_enterprise/6.3_mcp_sdk_server.py) | Same server rebuilt with the official `mcp` SDK: `@mcp.tool`, `@mcp.resource`, `@mcp.prompt`, and a real LLM call via `Context` |
 | [6.4_mcp_sdk_client.py](module06_enterprise/6.4_mcp_sdk_client.py) | Async `ClientSession` that invokes tools, reads resources, and fetches prompts from `6.3` |
+| [6.4_mcp_sdk_client_langchain_adapter.py](module06_enterprise/6.4_mcp_sdk_client_langchain_adapter.py) | Reaching an MCP server through the LangChain MCP adapter |
 | [6.5_a2a_demo.py](module06_enterprise/6.5_a2a_demo.py) | Agent-to-Agent in one file: two Ollama-backed agents passing messages to each other |
 | [6.6_a2a_server.py](module06_enterprise/6.6_a2a_server.py) | A2A server — registers agents, routes messages, maintains inboxes |
 | [6.7_a2a_client.py](module06_enterprise/6.7_a2a_client.py) | A2A client — registers, sends messages, polls inbox |
-| [6.4_mcp_sdk_client_langchain_adapter.py](module06_enterprise/6.4_mcp_sdk_client_langchain_adapter.py) | Reaching an MCP server through the LangChain MCP adapter |
 
 ---
 
