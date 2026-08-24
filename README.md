@@ -1395,16 +1395,17 @@ If you use GitHub Copilot or Claude Code and have ever asked them something that
 
 ```mermaid
 graph TB
-    AGENT["🤖 Your agent"] --> SEL{"🧠 LLM picks the tool\nfrom name + description + schema"}
-    SEL -->|"⛔ unchanged by MCP: selection\nworks exactly as it did for local tools"| CLIENT["🔌 MCP client\nbuilds the envelope · URL · metadata"]
-    CAT["🗂️ Catalog\nlist-tools · list-prompts · list-resources"]
-    CLIENT <-->|"discovery"| CAT
-    CLIENT -->|"✅ the standardized wire:\nthis is what MCP actually gives you"| SERVER["📦 MCP server\n@mcp.tool · @mcp.resource · @mcp.prompt"]
-    SERVER --> WORK["⚙️ Still somebody's job\nrequest-response · parsing · retries · auth"]
+    AGENT["🤖 Your agent"] --> SEL{"🧠 LLM picks the tool"}
+    SEL -->|"⛔ unchanged by MCP"| CLIENT["🔌 MCP client"]
+    CAT["🗂️ Catalog<br/>tools/list · resources/list · prompts/list"]
+    CLIENT -->|"discover"| CAT
+    CAT -->|"schemas"| CLIENT
+    CLIENT -->|"✅ the standardized wire"| SERVER["📦 MCP server"]
+    SERVER --> WORK["⚙️ Request-response<br/>parsing · retries · auth"]
     WORK --> TARGET["🎯 Vendor API · database · files"]
 
-    WORK -.-> DESK["🖥️ Desktop app\nthe vendor writes it,\nthe end user burns the tokens"]
-    WORK -.-> ENT["🏢 Enterprise workflow\nyou write it,\nyou burn the tokens"]
+    WORK -.-> DESK["🖥️ Desktop app<br/>user pays"]
+    WORK -.-> ENT["🏢 Enterprise workflow<br/>you pay"]
 
     style AGENT fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
     style SEL fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
@@ -1417,7 +1418,7 @@ graph TB
     style ENT fill:#FEE2E2,stroke:#B91C1C,stroke-width:2px
     linkStyle default stroke:#475569,stroke-width:2px
 ```
-*Figure: one call traced end to end. MCP standardizes the middle of this picture and nothing else. Tool selection above it is untouched, and the request-response, parsing, retry and auth below it do not disappear; they move to whoever wrote the server. That is why the same protocol is a gift to a desktop app and merely a convenience to an enterprise workflow.*
+*Figure: MCP invocation flow*
 
 ### MCP Server or Client
 
@@ -1430,25 +1431,30 @@ As per current specifications MCP defines the following server primitives:
 2. **Tools**: These are tools as understood in agentic terminology. We can decorate tools on a server as MCP tools with `@mcp.tool` and then consume them via an MCP client in our agents/scripts/applications.
 3. **Prompts**: As part of the MCP server, you can also expose some predefined prompts with `@mcp.prompt` so that an MCP server can be executed in that way.
 
-The spec also defines client primitives, which run in the opposite direction. Here the server is the one asking:
-1. **Sampling**: the server asks your client to run an LLM completion on its behalf. Worth pausing on, because this means the server borrows your model and your token budget.
-2. **Elicitation**: the server asks the end user for more input in the middle of a call, either as a structured form or by sending them out of band to a URL.
-3. **Roots**: the client tells the server which directories or URIs it is permitted to look at.
+The spec also defines client primitives, for the server !  
 
-The spec specifies two transports. **stdio**, where the client launches the server as a local subprocess and the two exchange JSON-RPC messages over standard input and output, and **Streamable HTTP**, where the client posts to an endpoint over the network. Desktop applications wiring up a local connector typically use stdio; anything hosted for agents to reach across a network uses Streamable HTTP, which is what the code below does. An older HTTP+SSE transport from an earlier revision of the spec still exists in the wild but is deprecated and should not be used in new work.
+1. **Sampling**: Here the server can ask your client to run an LLM completion on its behalf. This also means that the server can now use your model and your token budget.
+2. **Elicitation**: Here the server asks the end user/client for more input in the middle of a call, either as a structured form or by sending them out of band to a URL.This also moves the needle on any commentry on MCP being pure remoting (it becomes 2 way binding now).
+3. **Roots**: the client tells the server which directories or URIs it is permitted to look at.Roots and sampling are getting deprecated now.
+
+The spec also specifies two transports. 
+**stdio**, where the client launches the server as a local subprocess ( exchange is via JSON-RPC).   
+**Streamable HTTP**, where the client posts to an endpoint over the network.
+Desktop applications wiring up a local connector typically use stdio.Anything hosted for agents to reach across a network uses Streamable HTTP .
 
 ```mermaid
 graph LR
-    subgraph LOCAL["🖥️ stdio: same machine"]
-        C1["🔌 MCP client"] -->|"spawns as child process"| S1["📦 MCP server"]
-        C1 <-.->|"JSON-RPC over stdin / stdout"| S1
+    subgraph LOCAL["🖥️ stdio"]
+        C1["🔌 MCP client"] -->|"spawns subprocess"| S1["📦 MCP server"]
+        C1 -.->|"stdin"| S1
+        S1 -.->|"stdout"| C1
     end
 
-    subgraph REMOTE["🌐 Streamable HTTP: over the network"]
-        C2["🔌 MCP client"] -->|"POST to an endpoint"| S2["📦 MCP server\nhosted, shared, reachable"]
+    subgraph REMOTE["🌐 Streamable HTTP"]
+        C2["🔌 MCP client"] -->|"HTTP POST"| S2["📦 MCP server"]
     end
 
-    OLD["⚠️ HTTP+SSE\nearlier revision of the spec, deprecated"]
+    OLD["⚠️ HTTP+SSE<br/>deprecated"]
 
     style C1 fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
     style S1 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
@@ -1459,27 +1465,29 @@ graph LR
     style REMOTE fill:#ECFDF5,stroke:#047857,stroke-width:2px
     linkStyle default stroke:#475569,stroke-width:2px
 ```
-*Figure: the two transports. The same protocol, two very different deployment stories. stdio is a local subprocess on your own machine; Streamable HTTP is a service somebody hosts. That distinction is the desktop-versus-enterprise split from the previous section, now visible at the wire level.*
+*Figure: MCP Trasnport.*
 
 ```mermaid
 graph LR
-    subgraph CONSUME["🔽 Consuming: the client side"]
-        APP["🤖 Agent · script · application"] --> FW["🔌 MCP client\nabstracted by LangChain and friends,\nyou no longer hand-build envelopes"]
+    subgraph CONSUME["🔽 Client side"]
+        APP["🤖 Agent"] --> FW["🔌 MCP client"]
     end
 
-    FW <==>|"1️⃣ discover"| CATALOG["🗂️ Service catalog\nlist-tools · list-prompts · list-resources"]
-    FW ==>|"2️⃣ invoke"| PRIMS
-
-    subgraph PRIMS["🔼 Exposing: the server side"]
-        T["🔧 @mcp.tool\na plain function,\ndecorated"]
-        R["📄 @mcp.resource\nfiles, API responses"]
-        P["📝 @mcp.prompt\npredefined prompts"]
+    subgraph PRIMS["🔼 Server side"]
+        T["🔧 @mcp.tool"]
+        R["📄 @mcp.resource"]
+        P["📝 @mcp.prompt"]
     end
+
+    FW -->|"1️⃣ discover"| CATALOG["🗂️ Catalog<br/>tools/list · resources/list · prompts/list"]
+    FW ==>|"2️⃣ tools/call"| T
+    FW ==>|"2️⃣ resources/read"| R
+    FW ==>|"2️⃣ prompts/get"| P
 
     T --> BOX
     R --> BOX
     P --> BOX
-    BOX["⬛ Black box to the client\nthe server's own work, which may itself\ncall an LLM. Only its author knows."]
+    BOX["⬛ Black box<br/>may itself call an LLM"]
 
     style APP fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
     style FW fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
@@ -1492,9 +1500,9 @@ graph LR
     style PRIMS fill:#F5F3FF,stroke:#6D28D9,stroke-width:2px
     linkStyle default stroke:#475569,stroke-width:2px
 ```
-*Figure: the two sides and the three primitives. Discover, then invoke. Note the black box: what a server does behind its decorator is opaque to you, and it may well be running an LLM of its own.*
+*Figure: MCP three primitives. *
 
-All three annotations sitting side by side in one server look like this. Note that the plain functions are unchanged; the decorator is the only thing that makes them discoverable and invocable over MCP.
+Experianced Developers would note that the actual functions and the decorator together make the MCP primitives discoverable and invocable over MCP.
 
 ```python
 mcp = FastMCP("server-name", stateless_http=True, json_response=True)
@@ -1519,13 +1527,13 @@ if __name__ == "__main__":
     mcp.run(transport="streamable-http")
 ```
 
-Two details worth noticing. A resource is addressed by a URI rather than by a function name, and that URI can carry a template. `scheme://collection/{item_id}` binds the path segment to the function argument, which is how one decorated function serves a whole family of resources. And a prompt returns the instruction text; it does not execute it. The client fetches it and decides what to do with it.
+ Also note that  resources are addressed by a URI rather than by a function name, and  URI  template. `scheme://collection/{item_id}` .If you have written REST services in some language you would understand it easily. Also note that invoking prompt returns the instruction text to cleint; it does not execute it on server.  
 
 As part of its spec MCP also gives you the facility to list the tools on a given MCP server. This invocation returns all the available tools. This is a kind of discovery mechanism for the remote tools! The list-tools, list-prompts and list-resources calls help the creator of tools add a layer on top of existing work and expose it as MCP. For consumers/clients, the catalog makes tools discoverable so that you can then pick the tools you need and supply them to the LLM in your call. Do remember, though, that once you connect several MCP servers the discovery itself can get confusing. Capabilities overlap, names collide, and handing the model everything you discovered is a reliable way to bloat the context and degrade tool selection.
 
-One needs to also note that the tools and prompts on the server side can also have an LLM involved in what they do, but it is presumed to be a black box for everyone except the developer/author who owns the server/tool. By now there are frameworks like FastMCP that help us decorate our existing work and expose it as MCP. And the agent frameworks like LangChain have evolved to abstract the client side of MCP invocation. This also means that the raw details like envelope-url-metadata need not be handled by developers of agents any longer. For the most part, writing MCP servers/clients is going to feel like how we wrote and consumed web services in the Spring/Node.js ecosystem.
+One needs to also note that the tools  on the server side can also have an LLM involved in what they do, but it is presumed to be a black box for everyone except the developer/author who owns the server/tool. By now there are frameworks like FastMCP that help us decorate our existing work and expose it as MCP. And the agent frameworks like LangChain have evolved to abstract the client side of MCP invocation. This also means that the raw details like envelope-url-metadata need not be handled by developers of agents any longer. For the most part, writing MCP servers/clients is going to feel like how we wrote and consumed web services in the Spring/Node.js ecosystem.
 
-The client side is the mirror image: open a session, ask what is there, then call it. Every primitive has one call to list it and one call to use it.
+ 
 
 ```python
 async with streamable_http_client(SERVER) as (read, write, _):
@@ -1543,34 +1551,36 @@ async with streamable_http_client(SERVER) as (read, write, _):
         prompt  = await session.get_prompt("prompt_name", {"arg": "value"})
 ```
 
-The discovery result is not just for printing. It is what you hand to the LLM. Each tool arrives carrying the `name`, `description` and `inputSchema` that the server declared, which is exactly the tool-definition JSON we wrote by hand earlier, now fetched over the wire instead of typed into your source. Reshape it into your provider's format and the rest of the agent loop is unchanged.
+The discovery phase is aimed at getting the list of tools, resources and prompts available on the server. For servers with many tools it makes sense to search for tools on the basis of keyword or embedding or subagents. This helps us narrow down the list before we feed it to the LLM.
+Each tool will have `name`, `description` and `inputSchema` which is similar to tool-definition JSON we wrote by hand earlier. Just that now it is fetched from the server.
 
-Which is the point worth ending on: the mechanics of tool selection have not changed because of MCP. You still put a tool set in front of the model, and it still matches the incoming intent against names and descriptions exactly as it did for the local tools we wrote by hand. MCP has no opinion on that. Its opinion is on the cataloging and the remoting.
+As such the mechanics of tool selection have not changed because of MCP, which is good and simple.
 
 #### MCP Auth
 
-Nothing about authentication changes conceptually when you move to MCP; if you know how to attach auth to a web service call, you know most of this already. What changes is that the call no longer goes straight to the tool. A wrapper sits in front of it, resolves the caller's token, compares the scope they were granted against the scope the tool requires, and only then lets the invocation through.
+The fundamentals of authentication for a remote web service endpoint remain the same even with MCP. In all practicality we need to put a gateway in front of the MCP server/s so that the enforcement of auth happens.
 
 ```mermaid
 graph LR
-    AGENT["🤖 Agent wants to call a tool"] --> WRAP{"🛡️ Wrapper\nthe call does not go straight through"}
-    WRAP -->|"1️⃣ resolve"| TOK["🎫 Caller's token\nwho is asking, and what were they granted"]    TOK --> CMP{"2️⃣ granted scope\nvs scope the tool requires"}
-    CMP -->|"✅ covered"| CALL["🔌 MCP call proceeds"]
-    CMP -->|"⛔ not covered"| DENY["🚫 Denied\nbefore the server is ever contacted"]
-    CALL --> SERVER["📦 MCP server"]
+    AGENT["🤖 Agent"] --> CLIENT["🔌 MCP client"]
+    CLIENT -->|"call + token"| GW{"🛡️ Gateway"}
+    GW --> TOK["🎫 Resolve token"]
+    TOK --> CMP{"granted vs<br/>required scope"}
+    CMP -->|"✅ covered"| SERVER["📦 MCP server"]
+    CMP -->|"⛔ not covered"| DENY["🚫 Denied"]
 
     style AGENT fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
-    style WRAP fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style CLIENT fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style GW fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
     style TOK fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
     style CMP fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
-    style CALL fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
-    style DENY fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
     style SERVER fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style DENY fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
     linkStyle default stroke:#475569,stroke-width:2px
 ```
-*Figure: the wrapper pattern. The scope check happens on your side of the wire, before the server is contacted at all.*
+*Figure: MCP Auth.*
 
-The auth mechanics, however, are the least MCP-specific of the security questions here. The ones that genuinely arrive with the protocol are listed below; they belong alongside [Safety and Guardrails](#safety-and-guardrails).
+Pls also check [Safety and Guardrails](#safety-and-guardrails).
 
 **TODO (expand here):**
 - [ ] Token resolution and scope checking in the wrapper: where the policy lives, and what a denied call should return to the model
