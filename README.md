@@ -1605,14 +1605,14 @@ MCP plugs an agent into tools, data and prompts. A2A (Agent-to-Agent) answers a 
 ---
 
 ## References
-- [DSpy](https://dspy.ai/)
+- [DSPy](https://dspy.ai/)
 - [Ollama](https://ollama.ai) — local LLM runtime
 - [LangChain](https://python.langchain.com) — agent framework
 - [LangGraph](https://langchain-ai.github.io/langgraph/) — graph-based workflows
 - [Language Agent Tutorial](https://language-agent-tutorial.github.io/)
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)
-- [Prompts Hub ](https://www.promptingguide.ai/prompts)
-- [Claud CookBooks](https://github.com/anthropics/claude-cookbooks/tree/main)
+- [Prompts Hub](https://www.promptingguide.ai/prompts)
+- [Claude Cookbooks](https://github.com/anthropics/claude-cookbooks/tree/main)
 - [12-Factor Agents — HumanLayer](https://github.com/humanlayer/12-factor-agents/tree/main)
 - [12-Factor Apps (original inspiration)](https://12factor.net/)
 - [Building Effective Agents — Anthropic](https://www.anthropic.com/engineering/building-effective-agents#agents)

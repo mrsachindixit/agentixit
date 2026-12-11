@@ -3,7 +3,7 @@
 From repo root:
 
 ```powershell
-cd agenticai_coderepo
+cd code
 ```
 
 ## 1) Run MCP server (6.3)

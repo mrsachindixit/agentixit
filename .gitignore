@@ -27,12 +27,6 @@ Thumbs.db
 **/chroma_db/
 **/*.sqlite3
 
-# --- never publish: private drafting and research material ---
+# --- local scratch / temporary output ---
 _private/
-_private_notes/
-_book_analysis/
-**/examples-code/
-test_code/
-stoshniwal/
-test_env/
 **/*.out
