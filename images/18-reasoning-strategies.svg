@@ -1,102 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" width="940" height="320"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340"
      role="img" aria-labelledby="t d">
   <title id="t">Four reasoning strategies, by shape</title>
-  <desc id="d">Chain-of-thought is one path. Self-consistency fans out into several paths and takes
-  a majority vote. Tree-of-thought branches, then scores and expands one branch while pruning
-  another. ReWOO plans all tool calls up front, executes them in parallel, then composes.</desc>
+  <desc id="d">Chain-of-Thought follows one path. Self-consistency fans out into paths A, B, and
+  C and takes a majority vote. Tree-of-Thought branches, scores and expands one branch while
+  pruning another. ReWOO plans all tool calls up front, executes tools 1, 2, and 3 in parallel,
+  then composes the answer.</desc>
   <style>
-    :root { --ink:#1f2937; --muted:#5b6b7f; --line:#475569; --panel:#f4f6fa; }
-    .ttl{font-size:14.5px;font-weight:700;fill:var(--ink)}
-    .sub{font-size:11.5px;fill:var(--muted)}
-    .nd {font-size:12px;fill:#0f172a}
-    .edge{stroke:var(--line);stroke-width:1.8;fill:none}
-    .panel{fill:var(--panel)}
-    text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    .ttl   { font-size:14.5px; font-weight:700; fill:#1f2937; }
+    .sub   { font-size:11.5px; fill:#5b6b7f; }
+    .nl    { font-size:12px; font-weight:650; fill:#ffffff; }
+    .muted { font-size:11px; font-weight:600; fill:#64748b; }
+    .el    { font-size:10.5px; fill:#5b6b7f; font-style:italic; }
+    .edge  { stroke:#475569; stroke-width:2; fill:none; }
+    .panel { fill:#f8fafc; stroke:#cbd5e1; stroke-width:1.8; }
+    text   { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
   </style>
-  <rect id="ground" x="0" y="0" width="940" height="320" fill="#ffffff"/>
+  <rect id="ground" x="0" y="0" width="960" height="340" fill="#ffffff"/>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
-            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--line)"/></marker>
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
   </defs>
 
-  <!-- Chain-of-Thought: one path -->
-  <rect class="panel" x="16" y="14" width="212" height="290" rx="14"/>
-  <text class="ttl" x="122" y="40" text-anchor="middle">Chain-of-Thought</text>
-  <text class="sub" x="122" y="58" text-anchor="middle">one path</text>
-  <g fill="#fef3c7" stroke="#b45309" stroke-width="1.8">
-    <rect x="57" y="82"  width="130" height="32" rx="9"/>
-    <rect x="57" y="146" width="130" height="32" rx="9"/>
-    <rect x="57" y="210" width="130" height="32" rx="9"/>
-  </g>
-  <text class="nd" x="122" y="103" text-anchor="middle">step 1</text>
-  <text class="nd" x="122" y="167" text-anchor="middle">step 2</text>
-  <text class="nd" x="122" y="231" text-anchor="middle">answer</text>
-  <line class="edge" x1="122" y1="116" x2="122" y2="142" marker-end="url(#a)"/>
-  <line class="edge" x1="122" y1="180" x2="122" y2="206" marker-end="url(#a)"/>
+  <!-- 1 Chain-of-Thought -->
+  <rect class="panel" x="16" y="14" width="214" height="312" rx="15"/>
+  <text class="ttl" x="123" y="42" text-anchor="middle">Chain-of-Thought</text>
+  <text class="sub" x="123" y="60" text-anchor="middle">one path</text>
+  <rect x="58" y="88"  width="130" height="36" rx="10" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="123" y="111" text-anchor="middle">step 1</text>
+  <rect x="58" y="156" width="130" height="36" rx="10" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="123" y="179" text-anchor="middle">step 2</text>
+  <rect x="58" y="224" width="130" height="38" rx="19" fill="#d97706" stroke="#92400e" stroke-width="2.2"/>
+  <text class="nl" x="123" y="248" text-anchor="middle">answer</text>
+  <line class="edge" x1="123" y1="126" x2="123" y2="152" marker-end="url(#a)"/>
+  <line class="edge" x1="123" y1="194" x2="123" y2="220" marker-end="url(#a)"/>
 
-  <!-- Self-consistency: fan out, vote -->
-  <rect class="panel" x="244" y="14" width="212" height="290" rx="14"/>
-  <text class="ttl" x="350" y="40" text-anchor="middle">Self-consistency</text>
-  <text class="sub" x="350" y="58" text-anchor="middle">vote over paths</text>
-  <rect x="290" y="82" width="120" height="30" rx="9" fill="#dbeafe" stroke="#1e40af" stroke-width="1.8"/>
-  <text class="nd" x="350" y="102" text-anchor="middle">question</text>
-  <g fill="#dbeafe" stroke="#1e40af" stroke-width="1.8">
-    <rect x="264" y="150" width="56" height="30" rx="9"/>
-    <rect x="322" y="150" width="56" height="30" rx="9"/>
-    <rect x="380" y="150" width="56" height="30" rx="9"/>
-  </g>
-  <text class="nd" x="292" y="170" text-anchor="middle" font-size="11">A</text>
-  <text class="nd" x="350" y="170" text-anchor="middle" font-size="11">B</text>
-  <text class="nd" x="408" y="170" text-anchor="middle" font-size="11">C</text>
-  <line class="edge" x1="336" y1="114" x2="296" y2="146" marker-end="url(#a)"/>
-  <line class="edge" x1="350" y1="114" x2="350" y2="146" marker-end="url(#a)"/>
-  <line class="edge" x1="364" y1="114" x2="404" y2="146" marker-end="url(#a)"/>
-  <rect x="284" y="216" width="132" height="34" rx="9" fill="#3b82f6" stroke="#1e40af" stroke-width="1.8"/>
-  <text class="nd" x="350" y="238" text-anchor="middle" fill="#fff">majority vote</text>
-  <line class="edge" x1="296" y1="184" x2="332" y2="212" marker-end="url(#a)"/>
-  <line class="edge" x1="350" y1="184" x2="350" y2="212" marker-end="url(#a)"/>
-  <line class="edge" x1="404" y1="184" x2="368" y2="212" marker-end="url(#a)"/>
+  <!-- 2 Self-consistency -->
+  <rect class="panel" x="246" y="14" width="218" height="312" rx="15"/>
+  <text class="ttl" x="355" y="42" text-anchor="middle">Self-consistency</text>
+  <text class="sub" x="355" y="60" text-anchor="middle">vote over paths</text>
+  <rect x="291" y="88" width="128" height="34" rx="10" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+  <text class="nl" x="355" y="110" text-anchor="middle">question</text>
+  <rect x="266" y="158" width="52" height="34" rx="9" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="292" y="180" text-anchor="middle">A</text>
+  <rect x="329" y="158" width="52" height="34" rx="9" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="355" y="180" text-anchor="middle">B</text>
+  <rect x="392" y="158" width="52" height="34" rx="9" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="418" y="180" text-anchor="middle">C</text>
+  <rect x="285" y="232" width="140" height="38" rx="19" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.2"/>
+  <text class="nl" x="355" y="256" text-anchor="middle">majority vote</text>
+  <line class="edge" x1="336" y1="124" x2="298" y2="154" marker-end="url(#a)"/>
+  <line class="edge" x1="355" y1="124" x2="355" y2="154" marker-end="url(#a)"/>
+  <line class="edge" x1="374" y1="124" x2="412" y2="154" marker-end="url(#a)"/>
+  <line class="edge" x1="298" y1="194" x2="334" y2="228" marker-end="url(#a)"/>
+  <line class="edge" x1="355" y1="194" x2="355" y2="228" marker-end="url(#a)"/>
+  <line class="edge" x1="412" y1="194" x2="376" y2="228" marker-end="url(#a)"/>
 
-  <!-- Tree-of-Thought: branch, score, prune -->
-  <rect class="panel" x="472" y="14" width="212" height="290" rx="14"/>
-  <text class="ttl" x="578" y="40" text-anchor="middle">Tree-of-Thought</text>
-  <text class="sub" x="578" y="58" text-anchor="middle">search over branches</text>
-  <rect x="538" y="82" width="80" height="30" rx="9" fill="#d1fae5" stroke="#047857" stroke-width="1.8"/>
-  <text class="nd" x="578" y="102" text-anchor="middle">root</text>
-  <g fill="#d1fae5" stroke="#047857" stroke-width="1.8">
-    <rect x="492" y="150" width="86" height="30" rx="9"/>
-    <rect x="590" y="150" width="86" height="30" rx="9"/>
-  </g>
-  <text class="nd" x="535" y="170" text-anchor="middle" font-size="11">branch 1</text>
-  <text class="nd" x="633" y="170" text-anchor="middle" font-size="11">branch 2</text>
-  <line class="edge" x1="562" y1="114" x2="535" y2="146" marker-end="url(#a)"/>
-  <line class="edge" x1="594" y1="114" x2="633" y2="146" marker-end="url(#a)"/>
-  <rect x="488" y="216" width="94" height="34" rx="9" fill="#10b981" stroke="#047857" stroke-width="1.8"/>
-  <text class="nd" x="535" y="238" text-anchor="middle" fill="#fff" font-size="11">score + expand</text>
-  <rect x="590" y="216" width="86" height="34" rx="9" fill="none" stroke="#94a3b8"
-        stroke-width="1.8" stroke-dasharray="5 4"/>
-  <text class="nd" x="633" y="238" text-anchor="middle" fill="var(--muted)" font-size="11">prune</text>
-  <line class="edge" x1="535" y1="184" x2="535" y2="212" marker-end="url(#a)"/>
-  <line class="edge" x1="633" y1="184" x2="633" y2="212" marker-end="url(#a)" stroke-dasharray="5 4"/>
+  <!-- 3 Tree-of-Thought -->
+  <rect class="panel" x="480" y="14" width="222" height="312" rx="15"/>
+  <text class="ttl" x="591" y="42" text-anchor="middle">Tree-of-Thought</text>
+  <text class="sub" x="591" y="60" text-anchor="middle">search over branches</text>
+  <rect x="541" y="88" width="100" height="34" rx="10" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="591" y="110" text-anchor="middle">root</text>
+  <rect x="496" y="158" width="88" height="34" rx="9" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="540" y="180" text-anchor="middle">branch 1</text>
+  <rect x="598" y="158" width="88" height="34" rx="9" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="642" y="180" text-anchor="middle">branch 2</text>
+  <rect x="492" y="232" width="96" height="38" rx="10" fill="#059669" stroke="#065f46" stroke-width="2.2"/>
+  <text class="nl" x="540" y="255" text-anchor="middle" font-size="11">score + expand</text>
+  <rect x="598" y="232" width="88" height="38" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text class="muted" x="642" y="255" text-anchor="middle">prune</text>
+  <line class="edge" x1="572" y1="124" x2="544" y2="154" marker-end="url(#a)"/>
+  <line class="edge" x1="610" y1="124" x2="638" y2="154" marker-end="url(#a)"/>
+  <line class="edge" x1="540" y1="194" x2="540" y2="228" marker-end="url(#a)"/>
+  <line class="edge" x1="642" y1="194" x2="642" y2="228" stroke-dasharray="5 4" marker-end="url(#a)"/>
 
-  <!-- ReWOO: plan, parallel, compose -->
-  <rect class="panel" x="700" y="14" width="224" height="290" rx="14"/>
-  <text class="ttl" x="812" y="40" text-anchor="middle">ReWOO</text>
-  <text class="sub" x="812" y="58" text-anchor="middle">plan, then execute</text>
-  <rect x="742" y="82" width="140" height="32" rx="9" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
-  <text class="nd" x="812" y="103" text-anchor="middle">plan all tool calls</text>
-  <g fill="#fce7f3" stroke="#be185d" stroke-width="1.8">
-    <rect x="722" y="150" width="52" height="30" rx="9"/>
-    <rect x="786" y="150" width="52" height="30" rx="9"/>
-    <rect x="850" y="150" width="52" height="30" rx="9"/>
-  </g>
-  <text class="nd" x="812" y="200" text-anchor="middle" font-size="11" fill="var(--muted)">executed in parallel</text>
-  <line class="edge" x1="782" y1="116" x2="750" y2="146" marker-end="url(#a)"/>
-  <line class="edge" x1="812" y1="116" x2="812" y2="146" marker-end="url(#a)"/>
-  <line class="edge" x1="842" y1="116" x2="874" y2="146" marker-end="url(#a)"/>
-  <rect x="742" y="216" width="140" height="34" rx="9" fill="#ec4899" stroke="#be185d" stroke-width="1.8"/>
-  <text class="nd" x="812" y="238" text-anchor="middle" fill="#fff">compose answer</text>
-  <line class="edge" x1="750" y1="184" x2="790" y2="212" marker-end="url(#a)"/>
-  <line class="edge" x1="812" y1="184" x2="812" y2="212" marker-end="url(#a)"/>
-  <line class="edge" x1="874" y1="184" x2="834" y2="212" marker-end="url(#a)"/>
+  <!-- 4 ReWOO -->
+  <rect class="panel" x="718" y="14" width="226" height="312" rx="15"/>
+  <text class="ttl" x="831" y="42" text-anchor="middle">ReWOO</text>
+  <text class="sub" x="831" y="60" text-anchor="middle">plan, then parallel run</text>
+  <rect x="757" y="88" width="148" height="34" rx="10" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="831" y="110" text-anchor="middle">plan all tool calls</text>
+  <rect x="736" y="158" width="56" height="34" rx="9" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="764" y="180" text-anchor="middle" font-size="11">tool 1</text>
+  <rect x="803" y="158" width="56" height="34" rx="9" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="831" y="180" text-anchor="middle" font-size="11">tool 2</text>
+  <rect x="870" y="158" width="56" height="34" rx="9" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="898" y="180" text-anchor="middle" font-size="11">tool 3</text>
+  <rect x="757" y="232" width="148" height="38" rx="19" fill="#db2777" stroke="#9d174d" stroke-width="2.2"/>
+  <text class="nl" x="831" y="256" text-anchor="middle">compose answer</text>
+  <text class="el" x="831" y="294" text-anchor="middle">tools run in parallel</text>
+  <line class="edge" x1="806" y1="124" x2="770" y2="154" marker-end="url(#a)"/>
+  <line class="edge" x1="831" y1="124" x2="831" y2="154" marker-end="url(#a)"/>
+  <line class="edge" x1="856" y1="124" x2="892" y2="154" marker-end="url(#a)"/>
+  <line class="edge" x1="770" y1="194" x2="808" y2="228" marker-end="url(#a)"/>
+  <line class="edge" x1="831" y1="194" x2="831" y2="228" marker-end="url(#a)"/>
+  <line class="edge" x1="892" y1="194" x2="854" y2="228" marker-end="url(#a)"/>
 </svg>

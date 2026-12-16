@@ -1,54 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" height="420"
      role="img" aria-labelledby="t d">
   <title id="t">The agent capability ladder, five rungs</title>
-  <desc id="d">Five ascending steps: core reasoning with a bare LLM, connected with tools and
-  retrieval, strategic with planning and memory, multi-agent coordination, and self-evolving
-  which learns at runtime. Each rung sits higher than the last.</desc>
+  <desc id="d">Five ascending steps: 0 Core reasoning with a bare LLM, 1 Connected with tools
+  and retrieval, 2 Strategic with planning and memory, 3 Multi-agent coordination, and 4
+  Self-evolving which learns at runtime. Scope to the lowest rung that solves the problem.</desc>
   <style>
-    :root { --ink:#1f2937; --muted:#5b6b7f; --riser:#cbd5e1; }
-    .n {font-size:19px;font-weight:700;fill:#0f172a;opacity:.45}
-    .h {font-size:15.5px;font-weight:650;fill:#0f172a}
-    .s {font-size:12.5px;fill:#0f172a;opacity:.72}
-    .riser{stroke:var(--riser);stroke-width:2;stroke-dasharray:4 4}
-    text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    .nb   { font-size:13px; font-weight:750; fill:#ffffff; }
+    .nl   { font-size:15px; font-weight:700; fill:#ffffff; }
+    .ns   { font-size:12px; fill:#ffffff; opacity:.92; }
+    .hint { font-size:12px; fill:#5b6b7f; font-style:italic; }
+    .riser{ stroke:#94a3b8; stroke-width:2; stroke-dasharray:5 4; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
   </style>
-  <rect id="ground" x="0" y="0" width="900" height="400" fill="#ffffff"/>
+  <rect id="ground" x="0" y="0" width="940" height="420" fill="#ffffff"/>
 
-  <!-- risers, drawn behind the treads -->
-  <g class="riser" fill="none">
-    <path d="M 196 300 L 196 240"/><path d="M 352 240 L 352 180"/>
-    <path d="M 508 180 L 508 120"/><path d="M 664 120 L 664 60"/>
-  </g>
+  <!-- ascending risers behind treads -->
+  <line class="riser" x1="204" y1="322" x2="204" y2="254"/>
+  <line class="riser" x1="368" y1="254" x2="368" y2="186"/>
+  <line class="riser" x1="532" y1="186" x2="532" y2="118"/>
+  <line class="riser" x1="696" y1="118" x2="696" y2="50"/>
 
-  <!-- rungs, low to high -->
-  <g>
-    <rect x="40" y="300" width="220" height="66" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
-    <text class="n" x="58" y="330">0</text>
-    <text class="h" x="86" y="326">Core reasoning</text>
-    <text class="s" x="86" y="346">bare LLM</text>
-  </g>
-  <g>
-    <rect x="196" y="240" width="220" height="66" rx="12" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
-    <text class="n" x="214" y="270">1</text>
-    <text class="h" x="242" y="266">Connected</text>
-    <text class="s" x="242" y="286">tools + retrieval</text>
-  </g>
-  <g>
-    <rect x="352" y="180" width="220" height="66" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-    <text class="n" x="370" y="210">2</text>
-    <text class="h" x="398" y="206">Strategic</text>
-    <text class="s" x="398" y="226">planning + memory</text>
-  </g>
-  <g>
-    <rect x="508" y="120" width="220" height="66" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
-    <text class="n" x="526" y="150">3</text>
-    <text class="h" x="554" y="146">Multi-agent</text>
-    <text class="s" x="554" y="166">coordination</text>
-  </g>
-  <g>
-    <rect x="664" y="60" width="220" height="66" rx="12" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
-    <text class="n" x="682" y="90">4</text>
-    <text class="h" x="710" y="86">Self-evolving</text>
-    <text class="s" x="710" y="106">learns at runtime</text>
-  </g>
+  <!-- Rung 0 -->
+  <rect x="40"  y="322" width="224" height="68" rx="13" fill="#64748b" stroke="#334155" stroke-width="2.2"/>
+  <circle cx="70" cy="356" r="14" fill="#334155"/>
+  <text class="nb" x="70" y="361" text-anchor="middle">0</text>
+  <text class="nl" x="96" y="350">Core reasoning</text>
+  <text class="ns" x="96" y="370">bare LLM</text>
+
+  <!-- Rung 1 -->
+  <rect x="204" y="254" width="224" height="68" rx="13" fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <circle cx="234" cy="288" r="14" fill="#1e40af"/>
+  <text class="nb" x="234" y="293" text-anchor="middle">1</text>
+  <text class="nl" x="260" y="282">Connected</text>
+  <text class="ns" x="260" y="302">tools + retrieval</text>
+
+  <!-- Rung 2 -->
+  <rect x="368" y="186" width="224" height="68" rx="13" fill="#f59e0b" stroke="#b45309" stroke-width="2.2"/>
+  <circle cx="398" cy="220" r="14" fill="#b45309"/>
+  <text class="nb" x="398" y="225" text-anchor="middle">2</text>
+  <text class="nl" x="424" y="214">Strategic</text>
+  <text class="ns" x="424" y="234">planning + memory</text>
+
+  <!-- Rung 3 -->
+  <rect x="532" y="118" width="224" height="68" rx="13" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2.2"/>
+  <circle cx="562" cy="152" r="14" fill="#6d28d9"/>
+  <text class="nb" x="562" y="157" text-anchor="middle">3</text>
+  <text class="nl" x="588" y="146">Multi-agent</text>
+  <text class="ns" x="588" y="166">coordination</text>
+
+  <!-- Rung 4 -->
+  <rect x="696" y="50"  width="224" height="68" rx="13" fill="#10b981" stroke="#047857" stroke-width="2.2"/>
+  <circle cx="726" cy="84" r="14" fill="#047857"/>
+  <text class="nb" x="726" y="89" text-anchor="middle">4</text>
+  <text class="nl" x="752" y="78">Self-evolving</text>
+  <text class="ns" x="752" y="98">learns at runtime</text>
+
+  <text class="hint" x="620" y="380" text-anchor="middle">each rung adds capability — and operational complexity</text>
 </svg>
