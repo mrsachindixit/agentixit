@@ -1,97 +1,82 @@
-# About  
-
-This is a practical textbook-style guide for building production-ready AI agents.
-It pairs concept-first chapters with runnable, module-based code examples.
-
-## 🤖 AgenticAI — Hands-On Code Companion
+# Agentic AI — Full Textbook & 100+ Runnable Local Examples
 
 <p align="left">
-    <img src="https://img.shields.io/badge/Local--First-Ollama-10b981?style=for-the-badge" alt="Local First" />
-    <img src="https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-    <img src="https://img.shields.io/badge/Frameworks-LangChain%20%7C%20LangGraph%20%7C%20DSPy%20%7C%20LlamaIndex-8b5cf6?style=for-the-badge" alt="Frameworks" />
+  <img src="https://img.shields.io/badge/Textbook-~12k_Words_%C2%B7_48_Diagrams-0ea5e9" alt="Textbook: ~12k Words, 48 Diagrams" />
+  <img src="https://img.shields.io/badge/Runnable_Code-104_Scripts_%C2%B7_3_Capstones_%C2%B7_41_Tests-22c55e" alt="Runnable Code: 104 Scripts, 3 Capstones, 41 Tests" />
 </p>
 
-Build real AI agents from scratch: tool-calling, RAG, memory, multi-agent systems, and production hardening — all running locally with Ollama.
-👉📘 **Start here: [`Coding Tutorial`](code/README.md)**
+*Local-first with **Ollama** (no API keys required) · **Python 3.9+** · **LangChain** · **LangGraph** · **DSPy** · **LlamaIndex** · **MCP** · **A2A***
 
-## 📚 Notes on Agentic AI — Textbook Companion
+- **📚 Read:** A ~12,000-word illustrated textbook (5 parts, 48 diagrams including 41 custom SVGs) — right on this page below.
+- **💻 Run:** 104 small, self-contained scripts across 8 progressive modules, plus 3 end-to-end capstones and 41 tests in [`code/`](code/README.md).
 
-<p align="left">
-    <img src="https://img.shields.io/badge/Textbook-Deep%20Concepts-0ea5e9?style=for-the-badge" alt="Textbook" />
-    <img src="https://img.shields.io/badge/Chapters-Mapped%20to%20Code-22c55e?style=for-the-badge" alt="Code Mapped" />
-    <img src="https://img.shields.io/badge/Learning-Self%20Study%20Friendly-a855f7?style=for-the-badge" alt="Self Study" />
-</p>
+👉 **Start here:** [Read Chapter 1](#basics-of-llms-prompts-and-tool-calls) · [Local setup](docs/setup.md) · [Code index](code/README.md)
 
-The content below is a structured textbook-style guide: concepts, diagrams, design patterns, and production trade-offs — with direct mapping to runnable modules.
+### Textbook Chapters ↔ Runnable Code
 
-The text is [CC BY-NC-SA 4.0](LICENSE); the code is [MIT](code/LICENSE). See [License](#license) at the end.
+| Textbook Part (below) | Code Modules | Focus |
+|---|---|---|
+| 1. [Basics of LLMs, Prompts & Tool Calls](#basics-of-llms-prompts-and-tool-calls) | [`module01_raw/`](code/module01_raw/) (15) · [`module02_basics/`](code/module02_basics/) (8) | Raw HTTP, prompts, tools, SDKs |
+| 2. [Foundation of Agentic AI & RAG](#foundation-of-agentic-ai) | [`module01_raw/`](code/module01_raw/) · [`module03_langchain/`](code/module03_langchain/) | Embeddings, chunking, advanced RAG |
+| 3. [Agentic Execution & Frameworks](#agentic-execution-and-patterns) | [`module03_langchain/`](code/module03_langchain/) (26) · [`module08_frameworks/`](code/module08_frameworks/) (5) | ReAct, memory, LangGraph, DSPy, Embabel |
+| 4. [Production, Security & Evaluation](#production-aspects) | [`module04_production/`](code/module04_production/) (14) · [`module05_security/`](code/module05_security/) (10) · [`module07_evaluation/`](code/module07_evaluation/) (18) | Latency, OTel, guardrails, evals |
+| 5. [Enterprise Suites & Protocols](#enterprise-suites-and-protocols) | [`module06_enterprise/`](code/module06_enterprise/) (8) | FastMCP servers/clients, auth, A2A |
+| **Capstones & Tests** | [`capstones/`](code/capstones/) (3 projects) · [`tests/`](code/tests/) (41 tests) | SQL, Research & RAG agents |
 
-**Quick links:**
-- [About](#about)
-  - [🤖 AgenticAI — Hands-On Code Companion](#-agenticai--hands-on-code-companion)
-  - [📚 Notes on Agentic AI — Textbook Companion](#-notes-on-agentic-ai--textbook-companion)
-  - [Overview](#overview)
+<details>
+<summary><strong>📑 Full Table of Contents (5 Parts · 30+ sections — click to expand)</strong></summary>
+
+- [Overview](#overview)
 - [Basics of LLMs, Prompts and Tool Calls](#basics-of-llms-prompts-and-tool-calls)
   - [What is an Agent?](#what-is-an-agent)
     - [Language Model (LLM)](#language-model-llm)
       - [Prompt Engineering](#prompt-engineering)
       - [Tool Calling (Function Calling)](#tool-calling-function-calling)
 - [Foundation of Agentic AI](#foundation-of-agentic-ai)
-    - [Retrieval-Augmented Generation (RAG)](#retrieval-augmented-generation-rag)
-    - [Advanced RAG](#advanced-rag)
+  - [Retrieval-Augmented Generation (RAG)](#retrieval-augmented-generation-rag)
+  - [Advanced RAG](#advanced-rag)
 - [Agentic Execution and Patterns](#agentic-execution-and-patterns)
-    - [An Agent](#an-agent)
-    - [The Agent Loop](#the-agent-loop)
-    - [Prompt Chaining](#prompt-chaining)
-    - [Multi-Agent Patterns](#multi-agent-patterns)
-    - [12 Factors of Agentic Design](#12-factors-of-agentic-design)
-    - [Memory](#memory)
-    - [Deep Agents](#deep-agents)
-    - [LangChain](#langchain)
-    - [LangGraph](#langgraph)
-    - [DSPy, Embabel, and LlamaIndex](#dspy-embabel-and-llamaindex)
-      - [Why these three matter](#why-these-three-matter)
-      - [LlamaIndex](#llamaindex)
-      - [DSPy](#dspy)
-      - [Embabel](#embabel)
-      - [How students should compare them](#how-students-should-compare-them)
+  - [An Agent](#an-agent)
+  - [The Agent Loop](#the-agent-loop)
+  - [Prompt Chaining](#prompt-chaining)
+  - [Multi-Agent Patterns](#multi-agent-patterns)
+  - [12 Factors of Agentic Design](#12-factors-of-agentic-design)
+  - [Memory](#memory)
+  - [Deep Agents](#deep-agents)
+  - [LangChain](#langchain)
+  - [LangGraph](#langgraph)
+  - [DSPy, Embabel, and LlamaIndex](#dspy-embabel-and-llamaindex)
+    - [Why these three matter](#why-these-three-matter)
+    - [LlamaIndex](#llamaindex)
+    - [DSPy](#dspy)
+    - [Embabel](#embabel)
+    - [How students should compare them](#how-students-should-compare-them)
 - [Production Aspects](#production-aspects)
-    - [Post-training (out of scope)](#post-training-out-of-scope)
-    - [Challenges and Limitations](#challenges-and-limitations)
-    - [Hallucinations and Factfulness](#hallucinations-and-factfulness)
-    - [Agent Benchmarks and Evaluation](#agent-benchmarks-and-evaluation)
-    - [AI Ethics and Bias](#ai-ethics-and-bias)
-    - [Context Window Limits](#context-window-limits)
-    - [Latency](#latency)
-    - [Cost and Resources Utilization](#cost-and-resources-utilization)
-    - [Safety and Guardrails](#safety-and-guardrails)
+  - [Post-training (out of scope)](#post-training-out-of-scope)
+  - [Challenges and Limitations](#challenges-and-limitations)
+  - [Hallucinations and Factfulness](#hallucinations-and-factfulness)
+  - [Agent Benchmarks and Evaluation](#agent-benchmarks-and-evaluation)
+  - [AI Ethics and Bias](#ai-ethics-and-bias)
+  - [Context Window Limits](#context-window-limits)
+  - [Latency](#latency)
+  - [Cost and Resources Utilization](#cost-and-resources-utilization)
+  - [Safety and Guardrails](#safety-and-guardrails)
 - [Enterprise Suites and Protocols](#enterprise-suites-and-protocols)
-    - [MCP (Model Context Protocol)](#mcp-model-context-protocol)
-    - [MCP Server or Client](#mcp-server-or-client)
-      - [MCP Auth](#mcp-auth)
-    - [A2A and Other Enterprise Concerns](#a2a-and-other-enterprise-concerns)
-  - [References](#references)
-  - [License](#license)
+  - [MCP (Model Context Protocol)](#mcp-model-context-protocol)
+  - [MCP Server or Client](#mcp-server-or-client)
+    - [MCP Auth](#mcp-auth)
+  - [A2A and Other Enterprise Concerns](#a2a-and-other-enterprise-concerns)
+- [References](#references)
+- [License](#license)
+
+</details>
 
 ## Overview
 I started teaching engineers about agentic AI. Over the period I realized that teaching practicing programmers about any new Framework has to be mindful of their prior learning. At times the wisdom gained so far feeds into the new framework and technology paradigm. At times the prior learnings hamper their ability to see nuances and retain curiosity about the new kid.
 So my teaching style evolved into using lots of code first to drive in the new point of view. And then supplement that with details on the new tech and also commentary on where it has continuation, breakup, evolution and new beginnings. Over period of time my notes and call transcripts were long enough to motivate me into writing this. This text is very opinionated hence, it also assumes the student has prior understanding of basic building blocks and will dig out more when clues are provided. All the text is written by me, citations have been given where due.  
 When it came to coding examples I generated them using Copilot. However I realized they were too cryptic. So I took help from Sumit Toshniwal.   First he helped me get a feel of younger generation of developers :). Then he helped me simplify the code examples according to the intended learning outcome. We have kept the code samples minimal and self contained because I am expecting experienced developers will fill in the necessary design blanks.  
 
-This repo is **dedicated to Prof. Andrew Ng** who is sharing AI related knowledge freely nurturing AI minds across the Globe.
-
-**Running the code alongside the text**
-
-| Section of this text | Code to run |
-|---|---|
-| [Basics of LLMs, Prompts and Tool Calls](#basics-of-llms-prompts-and-tool-calls) | [`code/module01_raw/`](code/module01_raw/), [`code/module02_basics/`](code/module02_basics/) |
-| [Foundation of Agentic AI](#foundation-of-agentic-ai) | [`code/module01_raw/`](code/module01_raw/), [`code/module03_langchain/`](code/module03_langchain/) |
-| [Agentic Execution and Patterns](#agentic-execution-and-patterns) | [`code/module03_langchain/`](code/module03_langchain/), [`code/module08_frameworks/`](code/module08_frameworks/) |
-| [Production Aspects](#production-aspects) | [`code/module04_production/`](code/module04_production/), [`code/module05_security/`](code/module05_security/), [`code/module07_evaluation/`](code/module07_evaluation/) |
-| [Enterprise Suites and Protocols](#enterprise-suites-and-protocols) | [`code/module06_enterprise/`](code/module06_enterprise/) |
-
-Each module is a numbered sequence of small, self-contained scripts; the full index is in
-[`code/README.md`](code/README.md).
+This repo is **dedicated to Prof. Andrew Ng** who is sharing AI related knowledge freely nurturing AI minds across the Globe. The text is [CC BY-NC-SA 4.0](LICENSE); the code is [MIT](code/LICENSE) (see [License](#license)).
 
 
 ---
@@ -963,7 +948,7 @@ MCP plugs an agent into tools, data and prompts. A2A (Agent-to-Agent) answers a 
 
 ---
 
-## References
+# References
 - [DSPy](https://dspy.ai/)
 - [Ollama](https://ollama.ai) — local LLM runtime
 - [LangChain](https://python.langchain.com) — agent framework
@@ -978,7 +963,7 @@ MCP plugs an agent into tools, data and prompts. A2A (Agent-to-Agent) answers a 
 
 ---
 
-## License
+# License
 
 Copyright &copy; 2026 Sachin Dixit.
 
