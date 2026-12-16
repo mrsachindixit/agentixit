@@ -1,0 +1,25 @@
+graph TD
+    START(["▶️ START"]) --> A["📋 Node A\nPlan"]
+    A --> B["🔍 Node B\nResearch"]
+    B --> Decision{"🔀 Route?"}
+    Decision -->|"needs review"| C["🧐 Node C\nReview"]
+    Decision -->|"ready"| D["⚡ Node D\nExecute"]
+    C -->|"revise"| A
+    C -->|"approve"| D
+    D --> END(["🏁 END"])
+
+    CP["💾 Checkpointer\n(InMemorySaver)"] -.->|"saves state\nat each node"| A
+    CP -.-> B
+    CP -.-> C
+    CP -.-> D
+
+    style START fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style A fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style B fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style Decision fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style C fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style D fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style END fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style CP fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
+
+    linkStyle default stroke:#475569,stroke-width:2px

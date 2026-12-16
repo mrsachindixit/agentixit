@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280"
+     role="img" aria-labelledby="t d">
+  <title id="t">Prefill, KV-cache, and decode</title>
+  <desc id="d">Left panel, Prefill (pay once, pay big): the entire prompt (system, tools,
+  history) builds the KV-cache, which grows with context length. Below, a Prefix cache hit for
+  an unchanged prompt head skips most of prefill directly into the KV-cache. Right panel,
+  Decode (cheap per token): reads the KV-cache to emit tokens sequentially.</desc>
+  <style>
+    .ttl  { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+    .nl   { font-size:13px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:10.5px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:11px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2.1; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="960" height="280" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Prefill panel -->
+  <rect x="20" y="20" width="516" height="150" rx="15" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text class="ttl" x="40" y="46" fill="#b45309">Prefill — pay once, pay big</text>
+
+  <rect x="44" y="68" width="210" height="76" rx="12" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="149" y="100" text-anchor="middle">Entire prompt</text>
+  <text class="ns" x="149" y="120" text-anchor="middle">system + tools + history</text>
+
+  <!-- KV-cache cylinder -->
+  <path d="M 326 78 A 92 12 0 0 1 510 78 L 510 134 A 92 12 0 0 1 326 134 Z"
+        fill="#8b5cf6" stroke="#6d28d9" stroke-width="2.2"/>
+  <ellipse cx="418" cy="78" rx="92" ry="12" fill="#a78bfa" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="418" y="106" text-anchor="middle">KV-cache</text>
+  <text class="ns" x="418" y="124" text-anchor="middle">grows with context length</text>
+
+  <line class="edge" x1="256" y1="106" x2="322" y2="106" marker-end="url(#a)"/>
+
+  <!-- Prefix cache hit below -->
+  <rect x="86" y="204" width="248" height="58" rx="11" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="210" y="229" text-anchor="middle">Prefix cache hit</text>
+  <text class="ns" x="210" y="247" text-anchor="middle">unchanged prompt head</text>
+
+  <path class="edge" d="M 336 233 L 418 233 L 418 150" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text class="el" x="430" y="218">skips most of prefill</text>
+
+  <!-- Decode panel -->
+  <rect x="576" y="20" width="364" height="150" rx="15" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+  <text class="ttl" x="596" y="46" fill="#047857">Decode — cheap per token</text>
+
+  <rect x="602" y="82" width="84" height="48" rx="24" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/>
+  <text class="nl" x="644" y="111" text-anchor="middle">token</text>
+
+  <rect x="724" y="82" width="84" height="48" rx="24" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/>
+  <text class="nl" x="766" y="111" text-anchor="middle">token</text>
+
+  <rect x="846" y="82" width="68" height="48" rx="24" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/>
+  <text class="nl" x="880" y="111" text-anchor="middle">…</text>
+
+  <line class="edge" x1="512" y1="106" x2="598" y2="106" marker-end="url(#a)"/>
+  <line class="edge" x1="688" y1="106" x2="720" y2="106" marker-end="url(#a)"/>
+  <line class="edge" x1="810" y1="106" x2="842" y2="106" marker-end="url(#a)"/>
+</svg>

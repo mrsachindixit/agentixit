@@ -1,0 +1,24 @@
+graph LR
+    Input["📥 User\nInput"] --> PII["🔒 PII\nFilter"]
+    PII --> Inject["🛡️ Injection\nDetector"]
+    Inject --> Valid["✅ Input\nValidation"]
+    Valid --> LLM["🧠 LLM\nProcessing"]
+    LLM --> OutFilter["🔍 Output\nFilter"]
+    OutFilter --> Bias["⚖️ Bias\nCheck"]
+    Bias --> Safe["✅ Safe\nOutput"]
+
+    PII -->|"🚫 Block"| Reject["❌ Rejected"]
+    Inject -->|"🚫 Block"| Reject
+    OutFilter -->|"🚫 Block"| Reject
+
+    style Input fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style PII fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style Inject fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style Valid fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style LLM fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style OutFilter fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style Bias fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
+    style Safe fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style Reject fill:#DC2626,stroke:#991B1B,color:#fff,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

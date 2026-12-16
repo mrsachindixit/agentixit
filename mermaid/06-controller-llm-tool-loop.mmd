@@ -1,0 +1,17 @@
+graph TD
+    User["👤 User"] -->|"Natural language"| Controller["🎛️ Controller"]
+    Controller --> LLM["🧠 Language Model"]
+    LLM --> Decision{"🔀 Tool needed?"}
+    Decision -->|"Yes"| Tool["🔧 Tool"]
+    Tool -->|"Result"| LLM
+    Decision -->|"No"| Answer["✅ Final Answer"]
+    Answer -->|"Output"| User
+
+    style User fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style Controller fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style LLM fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style Decision fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style Tool fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style Answer fill:#06B6D4,stroke:#0E7490,color:#fff,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

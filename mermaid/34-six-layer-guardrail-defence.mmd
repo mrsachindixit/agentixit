@@ -1,0 +1,17 @@
+graph TB
+    L1["1️⃣ Input layer\nPII redaction · injection detection · rate limit"]
+    L2["2️⃣ Retrieval layer\nsource allow-list · treat context as untrusted"]
+    L3["3️⃣ Planning layer\nallowed tools · allowed targets · max steps"]
+    L4["4️⃣ Tool / action layer\nschema validate · param allow-list · sandbox · dry-run"]
+    L5["5️⃣ Output layer\nPII outbound · toxicity · faithfulness vs context"]
+    L6["6️⃣ Monitoring layer\naudit logs · anomaly detection · human review · kill switch"]
+
+    L1 --> L2 --> L3 --> L4 --> L5 --> L6
+    L6 -.->|"feedback"| L1
+
+    style L1 fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:2px
+    style L2 fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:2px
+    style L3 fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
+    style L4 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
+    style L5 fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:2px
+    style L6 fill:#10B981,stroke:#047857,color:#fff,stroke-width:2px

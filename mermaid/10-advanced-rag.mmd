@@ -1,0 +1,33 @@
+graph TD
+    Q["🔍 User Query"] --> QR["✏️ Query\nRewriting"]
+    QR --> Multi["🔀 Multi-Source\nRetrieval"]
+
+    Multi --> VS1[("🗄️ Vector\nStore")]
+    Multi --> KG[("🕸️ Knowledge\nGraph")]
+    Multi --> BM["📑 BM25\nKeyword"]
+
+    VS1 --> Merge["🔗 Merge\nResults"]
+    KG --> Merge
+    BM --> Merge
+
+    Merge --> Rerank["🏆 Reranker\n(Cross-Encoder)"]
+    Rerank --> Filter["🎯 Top-K\nFiltered"]
+    Filter --> LLM["🧠 LLM\nGenerate"]
+    LLM --> Judge{"🧐 LLM Judge\nRelevant?"}
+    Judge -->|"Yes"| Answer["✅ Final\nAnswer"]
+    Judge -->|"No"| QR
+
+    style Q fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style QR fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style Multi fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style VS1 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style KG fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style BM fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
+    style Merge fill:#64748B,stroke:#334155,color:#fff,stroke-width:2px
+    style Rerank fill:#F97316,stroke:#C2410C,color:#fff,stroke-width:3px
+    style Filter fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style LLM fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style Judge fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style Answer fill:#06B6D4,stroke:#0E7490,color:#fff,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

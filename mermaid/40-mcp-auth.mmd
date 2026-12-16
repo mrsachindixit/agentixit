@@ -1,0 +1,16 @@
+graph LR
+    AGENT["🤖 Agent"] --> CLIENT["🔌 MCP client"]
+    CLIENT -->|"call + token"| GW{"🛡️ Gateway"}
+    GW --> TOK["🎫 Resolve token"]
+    TOK --> CMP{"granted vs<br/>required scope"}
+    CMP -->|"✅ covered"| SERVER["📦 MCP server"]
+    CMP -->|"⛔ not covered"| DENY["🚫 Denied"]
+
+    style AGENT fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style CLIENT fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style GW fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style TOK fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
+    style CMP fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style SERVER fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style DENY fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    linkStyle default stroke:#475569,stroke-width:2px

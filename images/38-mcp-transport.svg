@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 270" width="940" height="270"
+     role="img" aria-labelledby="t d">
+  <title id="t">MCP transports: stdio vs Streamable HTTP</title>
+  <desc id="d">Left panel, stdio (local): the MCP client spawns the MCP server as a local
+  subprocess and exchanges JSON-RPC over stdin and stdout. Right panel, Streamable HTTP
+  (remote): the MCP client posts to a networked MCP server over HTTP POST. A notice below notes
+  that HTTP+SSE is deprecated.</desc>
+  <style>
+    .ttl  { font-size:13px; font-weight:700; letter-spacing:.05em; }
+    .sub  { font-size:11px; fill:#64748b; }
+    .nl   { font-size:13px; font-weight:650; fill:#ffffff; }
+    .el   { font-size:11px; fill:#5b6b7f; font-style:italic; }
+    .dep  { font-size:12px; font-weight:650; fill:#b91c1c; }
+    .edge { stroke:#475569; stroke-width:2.1; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="940" height="270" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Left panel: stdio -->
+  <rect x="20" y="20" width="436" height="230" rx="16" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+  <text class="ttl" x="238" y="48" text-anchor="middle" fill="#4338ca">stdio — local subprocess</text>
+  <text class="sub" x="238" y="66" text-anchor="middle">desktop apps &amp; local connectors (JSON-RPC)</text>
+
+  <rect x="44"  y="108" width="128" height="68" rx="12" fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <text class="nl" x="108" y="147" text-anchor="middle">MCP client</text>
+
+  <rect x="304" y="108" width="128" height="68" rx="12" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2.2"/>
+  <text class="nl" x="368" y="147" text-anchor="middle">MCP server</text>
+
+  <line class="edge" x1="174" y1="118" x2="300" y2="118" marker-end="url(#a)"/>
+  <text class="el" x="238" y="109" text-anchor="middle">spawns subprocess</text>
+
+  <line class="edge" x1="174" y1="142" x2="300" y2="142" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text class="el" x="238" y="136" text-anchor="middle">stdin</text>
+
+  <line class="edge" x1="302" y1="166" x2="176" y2="166" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text class="el" x="238" y="184" text-anchor="middle">stdout</text>
+
+  <!-- Right panel: Streamable HTTP -->
+  <rect x="484" y="20" width="436" height="162" rx="16" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+  <text class="ttl" x="702" y="48" text-anchor="middle" fill="#047857">Streamable HTTP — remote network</text>
+  <text class="sub" x="702" y="66" text-anchor="middle">hosted servers reached by agents over HTTP</text>
+
+  <rect x="508" y="96"  width="128" height="62" rx="12" fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <text class="nl" x="572" y="132" text-anchor="middle">MCP client</text>
+
+  <rect x="768" y="96"  width="128" height="62" rx="12" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2.2"/>
+  <text class="nl" x="832" y="132" text-anchor="middle">MCP server</text>
+
+  <line class="edge" x1="638" y1="127" x2="764" y2="127" marker-end="url(#a)"/>
+  <text class="el" x="701" y="116" text-anchor="middle">HTTP POST</text>
+
+  <!-- Deprecated HTTP+SSE note -->
+  <rect x="574" y="204" width="256" height="44" rx="11" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text class="dep" x="702" y="231" text-anchor="middle">Legacy HTTP+SSE — deprecated</text>
+</svg>

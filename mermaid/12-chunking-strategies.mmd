@@ -1,0 +1,20 @@
+graph TD
+    DOC["📄 Source\nDocument"] --> FIX["📏 Fixed-size\n+ overlap"]
+    DOC --> SEM["🧩 Semantic\n(topic shifts)"]
+    DOC --> HIER["🌳 Hierarchical\n(RAPTOR tree)"]
+
+    FIX --> ONE["1️⃣ One vector\nper chunk"]
+    SEM --> ONE
+    HIER --> MULTI["🔢 Multi-vector\n(sentence / summary)"]
+
+    ONE --> IDX[("🗂️ Vector\nIndex")]
+    MULTI --> IDX
+
+    style DOC fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style FIX fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:2px
+    style SEM fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
+    style HIER fill:#10B981,stroke:#047857,color:#fff,stroke-width:2px
+    style ONE fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
+    style MULTI fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:2px
+    style IDX fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
+    linkStyle default stroke:#475569,stroke-width:2px

@@ -1,0 +1,21 @@
+graph LR
+    subgraph LOCAL["🖥️ stdio"]
+        C1["🔌 MCP client"] -->|"spawns subprocess"| S1["📦 MCP server"]
+        C1 -.->|"stdin"| S1
+        S1 -.->|"stdout"| C1
+    end
+
+    subgraph REMOTE["🌐 Streamable HTTP"]
+        C2["🔌 MCP client"] -->|"HTTP POST"| S2["📦 MCP server"]
+    end
+
+    OLD["⚠️ HTTP+SSE<br/>deprecated"]
+
+    style C1 fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style S1 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style C2 fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style S2 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style OLD fill:#FEE2E2,stroke:#B91C1C,stroke-width:2px
+    style LOCAL fill:#EEF2FF,stroke:#4338CA,stroke-width:2px
+    style REMOTE fill:#ECFDF5,stroke:#047857,stroke-width:2px
+    linkStyle default stroke:#475569,stroke-width:2px

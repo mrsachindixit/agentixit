@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 156" width="960" height="156"
+     role="img" aria-labelledby="t d">
+  <title id="t">Simplified RAG architecture</title>
+  <desc id="d">Seven steps from left to right: Question, Embed Query, Vector Store, Top-k Context,
+  Prompt, LLM, and Response.</desc>
+  <style>
+    .nl   { font-size:13px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:11px; fill:#ffffff; opacity:.9; }
+    .edge { stroke:#475569; stroke-width:2.1; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="960" height="156" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <rect x="18"  y="46" width="108" height="64" rx="11" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+  <text class="nl" x="72"  y="83" text-anchor="middle">Question</text>
+
+  <rect x="154" y="46" width="108" height="64" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="208" y="74" text-anchor="middle">Embed</text>
+  <text class="ns" x="208" y="92" text-anchor="middle">Query</text>
+
+  <!-- Vector Store cylinder -->
+  <path d="M 290 54 A 54 11 0 0 1 398 54 L 398 102 A 54 11 0 0 1 290 102 Z"
+        fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <ellipse cx="344" cy="54" rx="54" ry="11" fill="#60a5fa" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="344" y="82" text-anchor="middle">Vector</text>
+  <text class="ns" x="344" y="98" text-anchor="middle">Store</text>
+
+  <rect x="426" y="46" width="108" height="64" rx="11" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="480" y="74" text-anchor="middle">Top-k</text>
+  <text class="ns" x="480" y="92" text-anchor="middle">Context</text>
+
+  <rect x="562" y="46" width="108" height="64" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="616" y="83" text-anchor="middle">Prompt</text>
+
+  <rect x="698" y="46" width="108" height="64" rx="11" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+  <text class="nl" x="752" y="83" text-anchor="middle">LLM</text>
+
+  <rect x="834" y="46" width="108" height="64" rx="11" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="888" y="83" text-anchor="middle">Response</text>
+
+  <line class="edge" x1="128" y1="78" x2="150" y2="78" marker-end="url(#a)"/>
+  <line class="edge" x1="264" y1="78" x2="286" y2="78" marker-end="url(#a)"/>
+  <line class="edge" x1="400" y1="78" x2="422" y2="78" marker-end="url(#a)"/>
+  <line class="edge" x1="536" y1="78" x2="558" y2="78" marker-end="url(#a)"/>
+  <line class="edge" x1="672" y1="78" x2="694" y2="78" marker-end="url(#a)"/>
+  <line class="edge" x1="808" y1="78" x2="830" y2="78" marker-end="url(#a)"/>
+</svg>

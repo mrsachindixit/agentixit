@@ -1,0 +1,16 @@
+graph TB
+    SYS["🏛️ System prompt\nidentity, standing rules"] --> DEV["🔧 Developer prompt\ntask, constraints, format"]
+    DEV --> USR["💬 User message\nthe actual request"]
+    USR --> LLM["🧠 LLM"]
+    LLM --> OUT["📄 Raw output"]
+    OUT --> GATE{"✅ Schema /\nformat gate"}
+    GATE -->|valid| DONE["Deliver"]
+    GATE -->|invalid| REPAIR["♻️ One repair attempt\n(error fed back)"]
+    REPAIR --> LLM
+
+    style SYS fill:#6366F1,stroke:#4338CA,color:#fff
+    style DEV fill:#3B82F6,stroke:#1E40AF,color:#fff
+    style USR fill:#F59E0B,stroke:#B45309,color:#fff
+    style GATE fill:#EC4899,stroke:#BE185D,color:#fff
+    style DONE fill:#10B981,stroke:#047857,color:#fff
+    linkStyle default stroke:#475569,stroke-width:2px

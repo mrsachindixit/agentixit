@@ -1,0 +1,37 @@
+flowchart TD
+    Start(["🔍 User Query"]) --> Embed["🔢 Embed Query using\nVector Embeddings"]
+    
+    subgraph Indexing["📚 Indexing Phase — Offline"]
+        Docs["📄 External\nDocuments"] --> Split["✂️ Split into\nChunks"]
+        Split --> VecEmbed["🔢 Generate Vector\nEmbeddings"]
+        VecEmbed --> Store[("🗄️ Vector Store\nIndex")]
+    end
+    
+    Embed --> Retrieve["🎯 Retrieve Top-K\nSimilar Documents"]
+    Store -.->|"similarity\nsearch"| Retrieve
+    
+    Retrieve --> Context["📋 Retrieved Context\nDocuments"]
+    
+    Context --> Augment["➕ Augment LLM Prompt\nwith Retrieved Context"]
+    
+    Augment --> Prompt["📝 Prompt =\nSystem Instructions +\nRetrieved Context +\nUser Query"]
+    
+    Prompt --> LLM["🧠 LLM Processes\nTraining Knowledge +\nRetrieved Context"]
+    
+    LLM --> Response(["✅ Generated Response\nGrounded in Context"])
+    
+    style Start fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style Embed fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
+    style Docs fill:#64748B,stroke:#334155,color:#fff,stroke-width:2px
+    style Split fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
+    style VecEmbed fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
+    style Store fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style Retrieve fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:2px
+    style Context fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
+    style Augment fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
+    style Prompt fill:#F97316,stroke:#C2410C,color:#fff,stroke-width:2px
+    style LLM fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style Response fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style Indexing fill:#F1F5F9,stroke:#64748B,stroke-width:3px,stroke-dasharray:5 5
+
+    linkStyle default stroke:#475569,stroke-width:2px

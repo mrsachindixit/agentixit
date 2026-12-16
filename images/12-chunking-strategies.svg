@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300"
+     role="img" aria-labelledby="t d">
+  <title id="t">Chunking strategies and the one-vs-multi-vector tradeoff</title>
+  <desc id="d">A Source Document can be chunked with Fixed-size plus overlap, Semantic by topic
+  shifts, or Hierarchical RAPTOR tree. Fixed-size and Semantic map to One vector per chunk,
+  while Hierarchical maps to Multi-vector (sentence or summary). Both populate the Vector Index.</desc>
+  <style>
+    .nl   { font-size:13px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:11px; fill:#ffffff; opacity:.9; }
+    .edge { stroke:#475569; stroke-width:2.1; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="920" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Source Document -->
+  <rect x="24" y="116" width="144" height="68" rx="12" fill="#6366f1" stroke="#4338ca" stroke-width="2.2"/>
+  <text class="nl" x="96" y="146" text-anchor="middle">Source</text>
+  <text class="nl" x="96" y="164" text-anchor="middle">Document</text>
+
+  <!-- 3 chunking strategies -->
+  <rect x="234" y="28"  width="186" height="62" rx="11" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="327" y="55"  text-anchor="middle">Fixed-size</text>
+  <text class="ns" x="327" y="73"  text-anchor="middle">+ overlap</text>
+
+  <rect x="234" y="119" width="186" height="62" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="327" y="146" text-anchor="middle">Semantic</text>
+  <text class="ns" x="327" y="164" text-anchor="middle">topic shifts</text>
+
+  <rect x="234" y="210" width="186" height="62" rx="11" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="327" y="237" text-anchor="middle">Hierarchical</text>
+  <text class="ns" x="327" y="255" text-anchor="middle">RAPTOR tree</text>
+
+  <!-- One-vector vs Multi-vector -->
+  <rect x="492" y="72"  width="188" height="64" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="586" y="100" text-anchor="middle">One vector</text>
+  <text class="ns" x="586" y="118" text-anchor="middle">per chunk</text>
+
+  <rect x="492" y="209" width="188" height="64" rx="11" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="586" y="237" text-anchor="middle">Multi-vector</text>
+  <text class="ns" x="586" y="255" text-anchor="middle">sentence / summary</text>
+
+  <!-- Vector Index cylinder -->
+  <path d="M 756 124 A 70 13 0 0 1 896 124 L 896 184 A 70 13 0 0 1 756 184 Z"
+        fill="#14b8a6" stroke="#0f766e" stroke-width="2.2"/>
+  <ellipse cx="826" cy="124" rx="70" ry="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="826" y="156" text-anchor="middle">Vector</text>
+  <text class="nl" x="826" y="174" text-anchor="middle">Index</text>
+
+  <!-- Edges -->
+  <path class="edge" d="M 170 138 C 202 138 202 59 230 59" marker-end="url(#a)"/>
+  <line class="edge" x1="170" y1="150" x2="230" y2="150" marker-end="url(#a)"/>
+  <path class="edge" d="M 170 162 C 202 162 202 241 230 241" marker-end="url(#a)"/>
+
+  <path class="edge" d="M 422 59  C 456 59  456 96 488 96" marker-end="url(#a)"/>
+  <path class="edge" d="M 422 150 C 456 150 456 112 488 112" marker-end="url(#a)"/>
+  <line class="edge" x1="422" y1="241" x2="488" y2="241" marker-end="url(#a)"/>
+
+  <path class="edge" d="M 682 104 C 718 104 718 144 752 144" marker-end="url(#a)"/>
+  <path class="edge" d="M 682 241 C 718 241 718 168 752 168" marker-end="url(#a)"/>
+</svg>

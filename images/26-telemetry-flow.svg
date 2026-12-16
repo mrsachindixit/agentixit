@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390"
+     role="img" aria-labelledby="t d">
+  <title id="t">Agent telemetry flow</title>
+  <desc id="d">Top panel: One agent run flows from Request through three OpenTelemetry spans
+  (LLM call, tool call, retrieval) to Response. All three spans export via OpenTelemetry to the
+  Collector below, which splits left to Metrics, SLO check, and Alert/page on breach, and right
+  to Traces, Sampled into eval set, and Regression case for next deploy.</desc>
+  <style>
+    .ttl  { font-size:12px; font-weight:700; fill:#475569; letter-spacing:.07em; text-transform:uppercase; }
+    .nl   { font-size:12.5px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:10.5px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:11px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="980" height="390" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Top container: One agent run -->
+  <rect x="20" y="18" width="940" height="128" rx="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text class="ttl" x="40" y="42">One Agent Run</text>
+
+  <rect x="40"  y="58" width="106" height="64" rx="32" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+  <text class="nl" x="93"  y="95" text-anchor="middle">Request</text>
+
+  <rect x="180" y="58" width="174" height="64" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="267" y="86" text-anchor="middle">Span: LLM call</text>
+  <text class="ns" x="267" y="104" text-anchor="middle">tokens, latency</text>
+
+  <rect x="388" y="58" width="184" height="64" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="480" y="86" text-anchor="middle">Span: tool call</text>
+  <text class="ns" x="480" y="104" text-anchor="middle">args, result, status</text>
+
+  <rect x="606" y="58" width="194" height="64" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="703" y="86" text-anchor="middle">Span: retrieval</text>
+  <text class="ns" x="703" y="104" text-anchor="middle">query, chunks, scores</text>
+
+  <rect x="834" y="58" width="106" height="64" rx="32" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/>
+  <text class="nl" x="887" y="95" text-anchor="middle">Response</text>
+
+  <line class="edge" x1="148" y1="90" x2="176" y2="90" marker-end="url(#a)"/>
+  <line class="edge" x1="356" y1="90" x2="384" y2="90" marker-end="url(#a)"/>
+  <line class="edge" x1="574" y1="90" x2="602" y2="90" marker-end="url(#a)"/>
+  <line class="edge" x1="802" y1="90" x2="830" y2="90" marker-end="url(#a)"/>
+
+  <!-- Spans -> Collector bus -->
+  <line class="edge" x1="267" y1="124" x2="267" y2="168"/>
+  <line class="edge" x1="480" y1="124" x2="480" y2="168"/>
+  <line class="edge" x1="703" y1="124" x2="703" y2="168"/>
+  <line class="edge" x1="267" y1="168" x2="703" y2="168"/>
+  <line class="edge" x1="480" y1="168" x2="480" y2="200" marker-end="url(#a)"/>
+  <text class="el" x="494" y="188">OpenTelemetry</text>
+
+  <!-- Collector -->
+  <rect x="412" y="204" width="136" height="54" rx="11" fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <text class="nl" x="480" y="236" text-anchor="middle">Collector</text>
+
+  <!-- Left branch: Metrics -> SLO check -> Alert / page -->
+  <path class="edge" d="M 410 231 L 244 231 L 244 260" marker-end="url(#a)"/>
+
+  <rect x="164" y="264" width="160" height="54" rx="10" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="244" y="287" text-anchor="middle">Metrics</text>
+  <text class="ns" x="244" y="304" text-anchor="middle">latency, cost, success</text>
+
+  <line class="edge" x1="162" y1="291" x2="128" y2="291" marker-end="url(#a)"/>
+
+  <rect x="24" y="264" width="100" height="54" rx="10" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="74" y="296" text-anchor="middle">SLO check</text>
+
+  <line class="edge" x1="74" y1="320" x2="74" y2="338" marker-end="url(#a)"/>
+  <text class="el" x="86" y="334">breach</text>
+
+  <rect x="24" y="340" width="142" height="36" rx="10" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+  <text class="nl" x="95" y="363" text-anchor="middle">Alert / page</text>
+
+  <!-- Right branch: Traces -> Sampled into eval set -> Regression case -->
+  <path class="edge" d="M 550 231 L 664 231 L 664 260" marker-end="url(#a)"/>
+
+  <rect x="572" y="264" width="184" height="54" rx="10" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="664" y="287" text-anchor="middle">Traces</text>
+  <text class="ns" x="664" y="304" text-anchor="middle">why did step 7 happen?</text>
+
+  <line class="edge" x1="758" y1="291" x2="788" y2="291" marker-end="url(#a)"/>
+
+  <rect x="792" y="264" width="164" height="54" rx="10" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+  <text class="nl" x="874" y="287" text-anchor="middle">Sampled into</text>
+  <text class="ns" x="874" y="304" text-anchor="middle">eval set</text>
+
+  <line class="edge" x1="874" y1="320" x2="874" y2="338" marker-end="url(#a)"/>
+
+  <rect x="742" y="340" width="214" height="36" rx="10" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="849" y="363" text-anchor="middle">Regression case (next deploy)</text>
+</svg>

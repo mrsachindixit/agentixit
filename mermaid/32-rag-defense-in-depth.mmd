@@ -1,0 +1,25 @@
+graph LR
+    subgraph ING["📥 Ingestion surface"]
+        DOC["Poisoned document\n(hidden instructions)"] --> SAN["🧹 Source vetting +\ncontent sanitization"]
+    end
+    subgraph VS["🗄️ Vector-store surface"]
+        SAN --> DB[("Vector store")]
+        DB --> ACL["🔐 Per-tenant isolation +\npermission-filtered retrieval"]
+    end
+    subgraph GEN["🤖 Generation surface"]
+        ACL --> CTX["Retrieved chunks\n= injected context"]
+        CTX --> CITE["📎 Citation grounding +\nfaithfulness check"]
+    end
+    CITE --> ANS["✅ Answer"]
+
+    style DB fill:#8B5CF6,stroke:#6D28D9,color:#fff
+    style CTX fill:#F97316,stroke:#C2410C,color:#fff
+    style ANS fill:#06B6D4,stroke:#0E7490,color:#fff
+    style ING fill:#FEE2E2,stroke:#B91C1C,stroke-width:2px
+    style VS fill:#EDE9FE,stroke:#6D28D9,stroke-width:2px
+    style GEN fill:#D1FAE5,stroke:#047857,stroke-width:2px
+    style DOC fill:#EF4444,stroke:#B91C1C,color:#fff
+    style SAN fill:#F59E0B,stroke:#B45309,color:#fff
+    style ACL fill:#3B82F6,stroke:#1E40AF,color:#fff
+    style CITE fill:#10B981,stroke:#047857,color:#fff
+    linkStyle default stroke:#475569,stroke-width:2px

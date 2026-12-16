@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400"
+     role="img" aria-labelledby="t d">
+  <title id="t">Anatomy of an agent</title>
+  <desc id="d">The environment on the left exchanges perception and actions with the agent container
+  on the right. Inside the agent, the language model reasoning engine receives instructions from
+  prompts, selects tools and receives their results, and reads and writes memory for context.</desc>
+  <style>
+    .ttl  { font-size:13px; font-weight:700; fill:#1e40af; letter-spacing:.08em; text-transform:uppercase; }
+    .nl   { font-size:14.5px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:11.5px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:11.5px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2.2; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="960" height="400" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Environment -->
+  <rect x="24" y="150" width="184" height="100" rx="14" fill="#6366f1" stroke="#4338ca" stroke-width="2.2"/>
+  <text class="nl" x="116" y="193" text-anchor="middle">Environment</text>
+  <text class="ns" x="116" y="213" text-anchor="middle">Data, Users, Systems</text>
+
+  <!-- Agent container -->
+  <rect x="316" y="24" width="620" height="352" rx="18" fill="#f1f5f9" stroke="#3b82f6" stroke-width="2.2"/>
+  <text class="ttl" x="340" y="54">Agent</text>
+
+  <!-- Perception / Actions between Environment and Agent -->
+  <line class="edge" x1="210" y1="180" x2="312" y2="180" marker-end="url(#a)"/>
+  <text class="el" x="261" y="170" text-anchor="middle">Perception</text>
+  <line class="edge" x1="314" y1="220" x2="212" y2="220" marker-end="url(#a)"/>
+  <text class="el" x="261" y="240" text-anchor="middle">Actions</text>
+
+  <!-- Prompts (top) -->
+  <rect x="526" y="56" width="200" height="64" rx="12" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="626" y="84" text-anchor="middle">Prompts</text>
+  <text class="ns" x="626" y="103" text-anchor="middle">Instructions</text>
+
+  <!-- LLM (center) -->
+  <rect x="506" y="168" width="240" height="72" rx="13" fill="#ef4444" stroke="#b91c1c" stroke-width="2.2"/>
+  <text class="nl" x="626" y="199" text-anchor="middle">Language Model</text>
+  <text class="ns" x="626" y="219" text-anchor="middle">Reasoning Engine</text>
+
+  <!-- Memory (bottom-left) -->
+  <rect x="352" y="286" width="210" height="66" rx="12" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="457" y="315" text-anchor="middle">Memory</text>
+  <text class="ns" x="457" y="334" text-anchor="middle">State &amp; History</text>
+
+  <!-- Tools (bottom-right) -->
+  <rect x="690" y="286" width="210" height="66" rx="12" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="795" y="315" text-anchor="middle">Tools</text>
+  <text class="ns" x="795" y="334" text-anchor="middle">Actions &amp; APIs</text>
+
+  <!-- Prompts -> LLM -->
+  <line class="edge" x1="626" y1="122" x2="626" y2="164" marker-end="url(#a)"/>
+  <text class="el" x="638" y="147">Instructs</text>
+
+  <!-- LLM <-> Memory (paired) -->
+  <path class="edge" d="M 556 242 L 484 283" marker-end="url(#a)"/>
+  <text class="el" x="492" y="254" text-anchor="end">Reads/Writes</text>
+  <path class="edge" d="M 518 284 L 586 244" marker-end="url(#a)"/>
+  <text class="el" x="576" y="276" text-anchor="start">Context</text>
+
+  <!-- LLM <-> Tools (paired) -->
+  <path class="edge" d="M 696 242 L 768 283" marker-end="url(#a)"/>
+  <text class="el" x="760" y="254" text-anchor="start">Selects</text>
+  <path class="edge" d="M 734 284 L 666 244" marker-end="url(#a)"/>
+  <text class="el" x="680" y="276" text-anchor="end">Results</text>
+</svg>

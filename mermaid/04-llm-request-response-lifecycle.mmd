@@ -1,0 +1,17 @@
+graph LR
+    Input["📝 Input\nPrompt"] --> Tokenize["🔤 Tokenize"]
+    Tokenize --> Encode["🔢 Encode\nEmbeddings"]
+    Encode --> Attend["🧠 Multi-Head\nAttention"]
+    Attend --> Decode["📊 Decode\nProbabilities"]
+    Decode --> Sample["🎲 Sample\n(temp, top_p)"]
+    Sample --> Output["✅ Output\nTokens"]
+
+    style Input fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style Tokenize fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style Encode fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style Attend fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style Decode fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style Sample fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style Output fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

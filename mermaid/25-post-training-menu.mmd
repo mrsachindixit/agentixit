@@ -1,0 +1,17 @@
+graph LR
+    BASE["🧠 Base model\n(pre-trained)"] --> SFT["📝 SFT\ninstruction → response"]
+    SFT --> RM["🏆 Reward model\nfrom human prefs"]
+    RM --> RL["🎛️ RLHF / PPO\nor DPO (no RM)"]
+    RL --> ALIGNED["✅ Aligned model"]
+
+    SFT -.->|"PEFT: train\nadapters only"| LORA["🧩 LoRA / QLoRA"]
+    ALIGNED -.->|"compress for\ncost"| DIST["📦 Distill →\nsmall student"]
+
+    style BASE fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style SFT fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style RM fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
+    style RL fill:#F97316,stroke:#C2410C,color:#fff,stroke-width:2px
+    style ALIGNED fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style LORA fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
+    style DIST fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:2px
+    linkStyle default stroke:#475569,stroke-width:2px

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560"
+     role="img" aria-labelledby="t d">
+  <title id="t">RAG troubleshooting decision tree</title>
+  <desc id="d">Starting from Bad RAG answer, walk four yes/no checks top-down: Was the right
+  document retrieved? If no, check if it is in the index (no gives Ingestion bug or stale index;
+  yes gives Retrieval miss). If yes, check if chunks are usable in isolation (no gives Chunking
+  bug). If yes, check if the answer contradicts the chunks (yes gives Generation failure; no
+  gives Question or expectation gap).</desc>
+  <style>
+    .nl   { font-size:13px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:11px; fill:#ffffff; opacity:.92; }
+    .ql   { font-size:12.5px; font-weight:650; fill:#1f2937; }
+    .qs   { font-size:11px; fill:#5b6b7f; }
+    .el   { font-size:11.5px; font-weight:650; fill:#475569; }
+    .edge { stroke:#475569; stroke-width:2; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="980" height="560" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Root -->
+  <rect x="370" y="18" width="240" height="46" rx="23" fill="#ef4444" stroke="#b91c1c" stroke-width="2.2"/>
+  <text class="nl" x="490" y="46" text-anchor="middle">Bad RAG answer</text>
+
+  <!-- Q1 -->
+  <rect x="340" y="92" width="300" height="54" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text class="ql" x="490" y="115" text-anchor="middle">1 · Was the right document retrieved?</text>
+  <text class="qs" x="490" y="133" text-anchor="middle">check Recall@k</text>
+  <line class="edge" x1="490" y1="66" x2="490" y2="88" marker-end="url(#a)"/>
+
+  <!-- Q1 -> no -> Q2 (left) -->
+  <path class="edge" d="M 340 119 L 210 119 L 210 184" marker-end="url(#a)"/>
+  <text class="el" x="276" y="110" text-anchor="middle">no</text>
+
+  <rect x="96" y="188" width="228" height="48" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text class="ql" x="210" y="217" text-anchor="middle">2 · Is it even in the index?</text>
+
+  <!-- Q2 -> no -> FIX1 -->
+  <path class="edge" d="M 150 238 L 150 264 L 106 264 L 106 290" marker-end="url(#a)"/>
+  <text class="el" x="122" y="256">no</text>
+
+  <rect x="20" y="294" width="174" height="82" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="107" y="320" text-anchor="middle">Ingestion bug or</text>
+  <text class="nl" x="107" y="337" text-anchor="middle">stale index</text>
+  <text class="ns" x="107" y="358" text-anchor="middle">re-crawl, check parsers</text>
+
+  <!-- Q2 -> yes -> FIX2 -->
+  <path class="edge" d="M 270 238 L 270 264 L 314 264 L 314 290" marker-end="url(#a)"/>
+  <text class="el" x="296" y="256">yes</text>
+
+  <rect x="214" y="294" width="204" height="82" rx="11" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="316" y="318" text-anchor="middle">Retrieval miss</text>
+  <text class="ns" x="316" y="338" text-anchor="middle">hybrid search, better</text>
+  <text class="ns" x="316" y="354" text-anchor="middle">embeddings, query</text>
+  <text class="ns" x="316" y="370" text-anchor="middle">rewriting / HyDE</text>
+
+  <!-- Q1 -> yes -> Q3 (right) -->
+  <path class="edge" d="M 642 119 L 710 119 L 710 184" marker-end="url(#a)"/>
+  <text class="el" x="676" y="110" text-anchor="middle">yes</text>
+
+  <rect x="576" y="188" width="268" height="48" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text class="ql" x="710" y="217" text-anchor="middle">3 · Are chunks usable in isolation?</text>
+
+  <!-- Q3 -> no -> FIX3 -->
+  <path class="edge" d="M 642 238 L 642 264 L 546 264 L 546 290" marker-end="url(#a)"/>
+  <text class="el" x="594" y="256">no</text>
+
+  <rect x="444" y="294" width="204" height="82" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="546" y="318" text-anchor="middle">Chunking bug</text>
+  <text class="ns" x="546" y="338" text-anchor="middle">resize, add overlap or</text>
+  <text class="ns" x="546" y="354" text-anchor="middle">surrounding context,</text>
+  <text class="ns" x="546" y="370" text-anchor="middle">try semantic chunking</text>
+
+  <!-- Q3 -> yes -> Q4 -->
+  <path class="edge" d="M 778 238 L 778 290" marker-end="url(#a)"/>
+  <text class="el" x="792" y="268">yes</text>
+
+  <rect x="668" y="294" width="292" height="58" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text class="ql" x="814" y="318" text-anchor="middle">4 · Does answer contradict chunks?</text>
+  <text class="qs" x="814" y="337" text-anchor="middle">check Faithfulness</text>
+
+  <!-- Q4 -> yes -> FIX4 -->
+  <path class="edge" d="M 744 354 L 744 396 L 610 396 L 610 432" marker-end="url(#a)"/>
+  <text class="el" x="676" y="388">yes</text>
+
+  <rect x="498" y="436" width="224" height="92" rx="11" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="610" y="462" text-anchor="middle">Generation failure</text>
+  <text class="ns" x="610" y="482" text-anchor="middle">tighten grounding prompt,</text>
+  <text class="ns" x="610" y="498" text-anchor="middle">require citations,</text>
+  <text class="ns" x="610" y="514" text-anchor="middle">lower temperature</text>
+
+  <!-- Q4 -> no -> FIX5 -->
+  <path class="edge" d="M 852 354 L 852 432" marker-end="url(#a)"/>
+  <text class="el" x="866" y="396">no</text>
+
+  <rect x="742" y="436" width="218" height="92" rx="11" fill="#64748b" stroke="#334155" stroke-width="2"/>
+  <text class="nl" x="851" y="462" text-anchor="middle">Question / expectation gap</text>
+  <text class="ns" x="851" y="482" text-anchor="middle">the pipeline worked —</text>
+  <text class="ns" x="851" y="498" text-anchor="middle">re-examine the question</text>
+  <text class="ns" x="851" y="514" text-anchor="middle">or the eval label</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 310" width="920" height="310"
+     role="img" aria-labelledby="t d">
+  <title id="t">Agent controller–LLM–tool decision loop</title>
+  <desc id="d">The user sends natural language to the controller, which forwards it to the
+  language model. A decision checks whether a tool is needed: if yes, the tool runs and feeds
+  its result back to the language model; if no, the final answer is returned to the user.</desc>
+  <style>
+    .nl   { font-size:13.5px; font-weight:650; fill:#ffffff; }
+    .el   { font-size:11.5px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2.2; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="920" height="310" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- User -->
+  <rect x="24" y="66" width="112" height="58" rx="29" fill="#6366f1" stroke="#4338ca" stroke-width="2.2"/>
+  <text class="nl" x="80" y="100" text-anchor="middle">User</text>
+
+  <!-- Controller -->
+  <rect x="228" y="66" width="128" height="58" rx="12" fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <text class="nl" x="292" y="100" text-anchor="middle">Controller</text>
+
+  <!-- LLM -->
+  <rect x="404" y="66" width="148" height="58" rx="12" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2.2"/>
+  <text class="nl" x="478" y="100" text-anchor="middle">Language Model</text>
+
+  <!-- Decision -->
+  <path d="M 656 48 L 722 95 L 656 142 L 590 95 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2.2"/>
+  <text class="nl" x="656" y="92" text-anchor="middle" font-size="12.5">Tool</text>
+  <text class="nl" x="656" y="108" text-anchor="middle" font-size="12.5">needed?</text>
+
+  <!-- Final Answer -->
+  <rect x="772" y="66" width="126" height="58" rx="12" fill="#06b6d4" stroke="#0e7490" stroke-width="2.2"/>
+  <text class="nl" x="835" y="100" text-anchor="middle">Final Answer</text>
+
+  <!-- Tool -->
+  <rect x="498" y="198" width="136" height="58" rx="12" fill="#10b981" stroke="#047857" stroke-width="2.2"/>
+  <text class="nl" x="566" y="232" text-anchor="middle">Tool</text>
+
+  <!-- Forward arrows -->
+  <line class="edge" x1="138" y1="95" x2="224" y2="95" marker-end="url(#a)"/>
+  <text class="el" x="181" y="84" text-anchor="middle">Natural language</text>
+
+  <line class="edge" x1="358" y1="95" x2="400" y2="95" marker-end="url(#a)"/>
+  <line class="edge" x1="554" y1="95" x2="588" y2="95" marker-end="url(#a)"/>
+
+  <!-- Decision -> No -> Final Answer -->
+  <line class="edge" x1="724" y1="95" x2="768" y2="95" marker-end="url(#a)"/>
+  <text class="el" x="746" y="84" text-anchor="middle">No</text>
+
+  <!-- Decision -> Yes -> Tool -> Result -> LLM -->
+  <path class="edge" d="M 656 144 L 656 227 L 638 227" marker-end="url(#a)"/>
+  <text class="el" x="668" y="186">Yes</text>
+
+  <path class="edge" d="M 496 227 L 478 227 L 478 128" marker-end="url(#a)"/>
+  <text class="el" x="466" y="186" text-anchor="end">Result</text>
+
+  <!-- Final Answer -> Output -> User -->
+  <path class="edge" d="M 835 126 L 835 282 L 80 282 L 80 128" marker-end="url(#a)"/>
+  <text class="el" x="260" y="272" text-anchor="middle">Output</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350"
+     role="img" aria-labelledby="t d">
+  <title id="t">GraphRAG: offline build and online traversal</title>
+  <desc id="d">Top lane, Build (offline): Documents pass through Entity and Relation extraction
+  to Triples (subject, predicate, object) stored in a Knowledge Graph. Bottom lane, Query
+  (online): a natural-language question is translated by an LLM into a graph query, which
+  retrieves a subgraph from the Knowledge Graph to produce a grounded answer.</desc>
+  <style>
+    .ttl  { font-size:12px; font-weight:700; fill:#475569; letter-spacing:.07em; text-transform:uppercase; }
+    .nl   { font-size:13px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:11px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:11px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2.1; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="960" height="350" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Build (offline) panel -->
+  <rect x="20" y="18" width="920" height="136" rx="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+  <text class="ttl" x="40" y="42">Build — Offline</text>
+
+  <rect x="46"  y="60" width="150" height="68" rx="11" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+  <text class="nl" x="121" y="99" text-anchor="middle">Documents</text>
+
+  <rect x="256" y="60" width="194" height="68" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="353" y="90" text-anchor="middle">Entity + Relation</text>
+  <text class="ns" x="353" y="109" text-anchor="middle">extraction</text>
+
+  <rect x="510" y="60" width="176" height="68" rx="11" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="598" y="90" text-anchor="middle">Triples</text>
+  <text class="ns" x="598" y="109" text-anchor="middle">subj → pred → obj</text>
+
+  <!-- Knowledge Graph cylinder -->
+  <path d="M 744 68 A 84 12 0 0 1 912 68 L 912 120 A 84 12 0 0 1 744 120 Z"
+        fill="#ec4899" stroke="#be185d" stroke-width="2.2"/>
+  <ellipse cx="828" cy="68" rx="84" ry="12" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="828" y="99" text-anchor="middle">Knowledge Graph</text>
+
+  <line class="edge" x1="198" y1="94" x2="252" y2="94" marker-end="url(#a)"/>
+  <line class="edge" x1="452" y1="94" x2="506" y2="94" marker-end="url(#a)"/>
+  <line class="edge" x1="688" y1="94" x2="740" y2="94" marker-end="url(#a)"/>
+
+  <!-- Query (online) panel -->
+  <rect x="20" y="196" width="920" height="136" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text class="ttl" x="40" y="220">Query — Online</text>
+
+  <rect x="46"  y="238" width="160" height="66" rx="33" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+  <text class="nl" x="126" y="276" text-anchor="middle">NL question</text>
+
+  <rect x="268" y="238" width="182" height="66" rx="11" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+  <text class="nl" x="359" y="268" text-anchor="middle">LLM →</text>
+  <text class="ns" x="359" y="286" text-anchor="middle">graph query</text>
+
+  <rect x="512" y="238" width="176" height="66" rx="11" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="600" y="268" text-anchor="middle">Retrieve</text>
+  <text class="ns" x="600" y="286" text-anchor="middle">subgraph</text>
+
+  <rect x="748" y="238" width="164" height="66" rx="33" fill="#10b981" stroke="#047857" stroke-width="2.2"/>
+  <text class="nl" x="830" y="268" text-anchor="middle">Grounded</text>
+  <text class="nl" x="830" y="286" text-anchor="middle">answer</text>
+
+  <line class="edge" x1="208" y1="271" x2="264" y2="271" marker-end="url(#a)"/>
+  <line class="edge" x1="452" y1="271" x2="508" y2="271" marker-end="url(#a)"/>
+  <line class="edge" x1="690" y1="271" x2="744" y2="271" marker-end="url(#a)"/>
+
+  <!-- KG -> Retrieve subgraph -->
+  <path class="edge" d="M 828 134 L 828 176 L 600 176 L 600 234" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text class="el" x="714" y="168" text-anchor="middle">traverse graph</text>
+</svg>

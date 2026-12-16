@@ -1,0 +1,17 @@
+graph TB
+    BAD["😞 Bad RAG answer"] --> Q1{"Was the right\ndocument retrieved?\n(check Recall@k)"}
+    Q1 -->|no| Q2{"Is it even\nin the index?"}
+    Q2 -->|no| FIX1["📥 Ingestion bug or stale index\nre-crawl, check parsers"]
+    Q2 -->|yes| FIX2["🔍 Retrieval miss\ntry hybrid search, better embeddings,\nquery rewriting / HyDE"]
+    Q1 -->|yes| Q3{"Are the chunks\nusable in isolation?"}
+    Q3 -->|no| FIX3["✂️ Chunking bug\nresize, add overlap or context,\ntry semantic chunking"]
+    Q3 -->|yes| Q4{"Does the answer\ncontradict the chunks?\n(check Faithfulness)"}
+    Q4 -->|yes| FIX4["🤖 Generation failure\ntighten grounding prompt, require\ncitations, lower temperature"]
+    Q4 -->|no| FIX5["❓ Question/expectation gap\nthe pipeline worked — re-examine\nthe question or the eval label"]
+
+    style BAD fill:#EF4444,stroke:#B91C1C,color:#fff
+    style FIX1 fill:#F59E0B,stroke:#B45309,color:#fff
+    style FIX2 fill:#3B82F6,stroke:#1E40AF,color:#fff
+    style FIX3 fill:#8B5CF6,stroke:#6D28D9,color:#fff
+    style FIX4 fill:#10B981,stroke:#047857,color:#fff
+    linkStyle default stroke:#475569,stroke-width:2px

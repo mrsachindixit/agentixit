@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430"
+     role="img" aria-labelledby="t d">
+  <title id="t">Retrieval-augmented generation (RAG) pipeline</title>
+  <desc id="d">Two lanes. Top lane, Indexing Phase (Offline): External Documents are split into
+  chunks, embedded into vectors, and stored in the Vector Store Index. Bottom lane, Online
+  Retrieval and Generation: User Query is embedded, matched via similarity search against the
+  Vector Store Index to retrieve Top-K context documents, augmented into a prompt with system
+  instructions and query, processed by the LLM, and returned as a grounded response.</desc>
+  <style>
+    .ttl  { font-size:12px; font-weight:700; fill:#475569; letter-spacing:.07em; text-transform:uppercase; }
+    .nl   { font-size:12.5px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:10.5px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:11px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="980" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Offline Indexing panel -->
+  <rect x="20" y="18" width="940" height="132" rx="15" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+  <text class="ttl" x="40" y="42">Indexing Phase — Offline</text>
+
+  <rect x="48"  y="60" width="168" height="66" rx="11" fill="#64748b" stroke="#334155" stroke-width="2"/>
+  <text class="nl" x="132" y="89" text-anchor="middle">External Documents</text>
+  <text class="ns" x="132" y="107" text-anchor="middle">PDFs, docs, web, DBs</text>
+
+  <rect x="276" y="60" width="168" height="66" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="360" y="98" text-anchor="middle">Split into Chunks</text>
+
+  <rect x="504" y="60" width="180" height="66" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="594" y="89" text-anchor="middle">Generate Vector</text>
+  <text class="ns" x="594" y="107" text-anchor="middle">Embeddings</text>
+
+  <!-- Vector Store Index cylinder -->
+  <path d="M 744 68 A 96 12 0 0 1 936 68 L 936 118 A 96 12 0 0 1 744 118 Z"
+        fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <ellipse cx="840" cy="68" rx="96" ry="12" fill="#60a5fa" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="840" y="96" text-anchor="middle">Vector Store Index</text>
+
+  <line class="edge" x1="218" y1="93" x2="272" y2="93" marker-end="url(#a)"/>
+  <line class="edge" x1="446" y1="93" x2="500" y2="93" marker-end="url(#a)"/>
+  <line class="edge" x1="686" y1="93" x2="740" y2="93" marker-end="url(#a)"/>
+
+  <!-- Online Query & Generation panel -->
+  <rect x="20" y="182" width="940" height="230" rx="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text class="ttl" x="40" y="206">Retrieval &amp; Generation Phase — Online</text>
+
+  <!-- Row 1 of online: User Query -> Embed Query -> Retrieve Top-K (right side aligns under Vector Store) -->
+  <rect x="48"  y="224" width="160" height="62" rx="31" fill="#6366f1" stroke="#4338ca" stroke-width="2.2"/>
+  <text class="nl" x="128" y="260" text-anchor="middle">User Query</text>
+
+  <rect x="276" y="224" width="196" height="62" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="374" y="251" text-anchor="middle">Embed Query</text>
+  <text class="ns" x="374" y="269" text-anchor="middle">vector embeddings</text>
+
+  <rect x="744" y="224" width="192" height="62" rx="11" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="840" y="251" text-anchor="middle">Retrieve Top-K</text>
+  <text class="ns" x="840" y="269" text-anchor="middle">similar documents</text>
+
+  <!-- Similarity search arrow down from Vector Store -->
+  <line class="edge" x1="840" y1="132" x2="840" y2="220" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text class="el" x="852" y="170">similarity search</text>
+
+  <line class="edge" x1="210" y1="255" x2="272" y2="255" marker-end="url(#a)"/>
+  <line class="edge" x1="474" y1="255" x2="740" y2="255" marker-end="url(#a)"/>
+
+  <!-- Row 2 of online (right-to-left or left-to-right): let's run right-to-left cleanly? No, left-to-right is easier to read! Drop from Retrieve to Context on right -> go left? Wait: better to flow Top-K -> Context -> Augment -> LLM -> Response left-to-right on Row 2? No, right-to-left snake OR put Retrieve in middle! Wait: look at Row 2 going right-to-left: Retrieve -> Context -> Augment -> LLM -> Response is intuitive like a U-turn! Let's make it super clear with crisp arrows. -->
+  <rect x="744" y="324" width="192" height="64" rx="11" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="840" y="352" text-anchor="middle">Retrieved Context</text>
+  <text class="ns" x="840" y="370" text-anchor="middle">top-k chunks</text>
+
+  <rect x="504" y="324" width="196" height="64" rx="11" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+  <text class="nl" x="602" y="348" text-anchor="middle">Augment Prompt</text>
+  <text class="ns" x="602" y="365" text-anchor="middle">System + Context</text>
+  <text class="ns" x="602" y="380" text-anchor="middle">+ User Query</text>
+
+  <rect x="276" y="324" width="184" height="64" rx="11" fill="#ef4444" stroke="#b91c1c" stroke-width="2.2"/>
+  <text class="nl" x="368" y="352" text-anchor="middle">LLM</text>
+  <text class="ns" x="368" y="370" text-anchor="middle">Training + Context</text>
+
+  <rect x="48"  y="324" width="184" height="64" rx="32" fill="#10b981" stroke="#047857" stroke-width="2.2"/>
+  <text class="nl" x="140" y="352" text-anchor="middle">Generated Response</text>
+  <text class="ns" x="140" y="370" text-anchor="middle">grounded in context</text>
+
+  <line class="edge" x1="840" y1="288" x2="840" y2="320" marker-end="url(#a)"/>
+  <line class="edge" x1="742" y1="356" x2="704" y2="356" marker-end="url(#a)"/>
+  <line class="edge" x1="502" y1="356" x2="464" y2="356" marker-end="url(#a)"/>
+  <line class="edge" x1="274" y1="356" x2="236" y2="356" marker-end="url(#a)"/>
+</svg>

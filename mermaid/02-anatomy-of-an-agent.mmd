@@ -1,0 +1,24 @@
+graph TB
+    subgraph AGENT["🤖 AGENT"]
+        LLM["🧠 Language Model\n(Reasoning Engine)"]
+        Tools["🔧 Tools\n(Actions & APIs)"]
+        Memory["💾 Memory\n(State & History)"]
+        Prompt["📝 Prompts\n(Instructions)"]
+    end
+
+    ENV["🌍 Environment\n(Data, Users, Systems)"] -->|"Perception"| AGENT
+    AGENT -->|"Actions"| ENV
+    Prompt -->|"Instructs"| LLM
+    LLM -->|"Selects"| Tools
+    LLM -->|"Reads/Writes"| Memory
+    Tools -->|"Results"| LLM
+    Memory -->|"Context"| LLM
+
+    style LLM fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style Tools fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style Memory fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style Prompt fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style ENV fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style AGENT fill:#F1F5F9,stroke:#3B82F6,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

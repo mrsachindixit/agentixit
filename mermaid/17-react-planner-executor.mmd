@@ -1,0 +1,14 @@
+graph LR
+    User["👤 User"] -->|"Request"| Planner["📋 Planner\nAgent"]
+    Planner -->|"Plan"| Executor["⚡ Executor\nAgent"]
+    Executor -->|"Call"| Tool["🔧 Tool"]
+    Tool -->|"Result"| Executor
+    Executor -->|"Output"| Planner
+    Planner -->|"Answer"| User
+
+    style User fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style Planner fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style Executor fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style Tool fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

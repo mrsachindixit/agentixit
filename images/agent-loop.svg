@@ -17,7 +17,6 @@
       --zone-code:  #eef2f7;
       --zone-model: #f3effd;
     }
-    }
     .zone-code  { fill: var(--zone-code); }
     .zone-model { fill: var(--zone-model); }
     .frame      { stroke: var(--frame); fill: none; }

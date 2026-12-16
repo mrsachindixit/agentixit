@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" width="980" height="410"
+     role="img" aria-labelledby="t d">
+  <title id="t">Memory architecture: short-term vs long-term</title>
+  <desc id="d">The Agent in the center connects left to Short-Term Memory (Conversation History,
+  which slides and summarizes into the Context Window, plus Thread State) and right to Long-Term
+  Memory (SQL/NoSQL Database for persist and retrieve, Vector Store for embed/store and
+  similarity search, and JSON/Markdown Files for log/checkpoint and restore state).</desc>
+  <style>
+    .ttl  { font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+    .nl   { font-size:13px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:11px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:10.5px; fill:#475569; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="980" height="410" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Short-Term Memory panel (left) -->
+  <rect x="18" y="20" width="268" height="370" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.2"/>
+  <text class="ttl" x="152" y="48" text-anchor="middle" fill="#b45309">Short-Term Memory</text>
+
+  <rect x="46" y="72"  width="212" height="62" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="152" y="99"  text-anchor="middle">Conversation History</text>
+  <text class="ns" x="152" y="117" text-anchor="middle">recent turns</text>
+
+  <rect x="46" y="186" width="212" height="62" rx="11" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+  <text class="nl" x="152" y="213" text-anchor="middle">Context Window</text>
+  <text class="ns" x="152" y="231" text-anchor="middle">active prompt budget</text>
+
+  <rect x="46" y="300" width="212" height="60" rx="11" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="152" y="335" text-anchor="middle">Thread State</text>
+
+  <!-- Conv -> Context Window -->
+  <line class="edge" x1="152" y1="136" x2="152" y2="182" marker-end="url(#a)"/>
+  <text class="el" x="162" y="156">Sliding Window</text>
+  <text class="el" x="162" y="170">/ Summarize</text>
+
+  <!-- Center: Agent -->
+  <rect x="404" y="168" width="126" height="98" rx="14" fill="#6366f1" stroke="#4338ca" stroke-width="2.4"/>
+  <text class="nl" x="467" y="222" text-anchor="middle" font-size="15">Agent</text>
+
+  <!-- Agent <-> Short-Term (clean orthogonal elbows, labels in open space) -->
+  <path class="edge" d="M 402 192 L 344 192 L 344 103 L 262 103" marker-end="url(#a)"/>
+  <text class="el" x="344" y="93" text-anchor="middle">Read / Write</text>
+
+  <line class="edge" x1="402" y1="217" x2="262" y2="217" marker-end="url(#a)"/>
+  <text class="el" x="334" y="235" text-anchor="middle">Manages</text>
+
+  <!-- Long-Term Memory panel (right) -->
+  <rect x="694" y="20" width="268" height="370" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.2"/>
+  <text class="ttl" x="828" y="48" text-anchor="middle" fill="#1e40af">Long-Term Memory</text>
+
+  <rect x="722" y="72"  width="212" height="62" rx="11" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="828" y="99"  text-anchor="middle">Database</text>
+  <text class="ns" x="828" y="117" text-anchor="middle">SQL / NoSQL</text>
+
+  <rect x="722" y="186" width="212" height="62" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="828" y="213" text-anchor="middle">Vector Store</text>
+  <text class="ns" x="828" y="231" text-anchor="middle">embeddings</text>
+
+  <rect x="722" y="300" width="212" height="62" rx="11" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="828" y="327" text-anchor="middle">Files</text>
+  <text class="ns" x="828" y="345" text-anchor="middle">JSON / Markdown</text>
+
+  <!-- Agent <-> DB (paired orthogonal lanes) -->
+  <path class="edge" d="M 467 166 L 467 90 L 718 90" marker-end="url(#a)"/>
+  <text class="el" x="610" y="81" text-anchor="middle">Persist</text>
+  <path class="edge" d="M 720 118 L 570 118 L 570 184 L 534 184" marker-end="url(#a)"/>
+  <text class="el" x="634" y="135" text-anchor="middle">Retrieve</text>
+
+  <!-- Agent <-> Vector Store (straight paired arrows) -->
+  <line class="edge" x1="532" y1="205" x2="718" y2="205" marker-end="url(#a)"/>
+  <text class="el" x="626" y="196" text-anchor="middle">Embed &amp; Store</text>
+  <line class="edge" x1="720" y1="230" x2="534" y2="230" marker-end="url(#a)"/>
+  <text class="el" x="626" y="247" text-anchor="middle">Similarity Search</text>
+
+  <!-- Agent <-> Files (paired orthogonal lanes) -->
+  <path class="edge" d="M 532 252 L 570 252 L 570 316 L 718 316" marker-end="url(#a)"/>
+  <text class="el" x="634" y="307" text-anchor="middle">Log &amp; Checkpoint</text>
+  <path class="edge" d="M 720 344 L 467 344 L 467 270" marker-end="url(#a)"/>
+  <text class="el" x="608" y="362" text-anchor="middle">Restore State</text>
+</svg>

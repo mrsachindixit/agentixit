@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 370" width="980" height="370"
+     role="img" aria-labelledby="t d">
+  <title id="t">MCP three server primitives</title>
+  <desc id="d">On the left, Client side has Agent connected to MCP client. The MCP client first
+  discovers capabilities via the Catalog (tools/list, resources/list, prompts/list), then invokes
+  the three server-side primitives: @mcp.tool via tools/call, @mcp.resource via resources/read,
+  and @mcp.prompt via prompts/get. All three sit in front of a server-side black box that may
+  itself call an LLM.</desc>
+  <style>
+    .ttl  { font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+    .nl   { font-size:13px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:10.5px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:11px; fill:#475569; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2; fill:none; }
+    .call { stroke:#334155; stroke-width:2.5; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="980" height="370" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#334155"/></marker>
+  </defs>
+
+  <!-- Client side panel -->
+  <rect x="18" y="88" width="286" height="176" rx="15" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+  <text class="ttl" x="161" y="114" text-anchor="middle" fill="#4338ca">Client Side</text>
+
+  <rect x="36"  y="148" width="104" height="64" rx="12" fill="#6366f1" stroke="#4338ca" stroke-width="2.2"/>
+  <text class="nl" x="88"  y="185" text-anchor="middle">Agent</text>
+
+  <rect x="178" y="148" width="108" height="64" rx="12" fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <text class="nl" x="232" y="185" text-anchor="middle">MCP client</text>
+
+  <line class="edge" x1="142" y1="180" x2="174" y2="180" marker-end="url(#a)"/>
+
+  <!-- Catalog (top center) -->
+  <rect x="444" y="18" width="268" height="58" rx="11" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="578" y="43" text-anchor="middle">Catalog</text>
+  <text class="ns" x="578" y="61" text-anchor="middle">tools/list · resources/list · prompts/list</text>
+
+  <!-- 1. discover arrow -->
+  <path class="edge" d="M 232 146 L 232 47 L 440 47" marker-end="url(#a)"/>
+  <text class="el" x="336" y="38" text-anchor="middle">1 · discover</text>
+
+  <!-- Server side panel -->
+  <rect x="470" y="96" width="222" height="254" rx="15" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+  <text class="ttl" x="581" y="122" text-anchor="middle" fill="#6d28d9">Server Side</text>
+
+  <rect x="498" y="138" width="166" height="52" rx="10" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="581" y="169" text-anchor="middle">@mcp.tool</text>
+
+  <rect x="498" y="208" width="166" height="52" rx="10" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="581" y="239" text-anchor="middle">@mcp.resource</text>
+
+  <rect x="498" y="278" width="166" height="52" rx="10" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="581" y="309" text-anchor="middle">@mcp.prompt</text>
+
+  <!-- 2. invoke arrows (orthogonal stepped elbows with labels cleanly above horizontal runs) -->
+  <path class="call" d="M 288 164 L 494 164" marker-end="url(#ac)"/>
+  <text class="el" x="392" y="155" text-anchor="middle">2 · tools/call</text>
+
+  <path class="call" d="M 288 184 L 346 184 L 346 234 L 494 234" marker-end="url(#ac)"/>
+  <text class="el" x="422" y="224" text-anchor="middle">2 · resources/read</text>
+
+  <path class="call" d="M 288 202 L 326 202 L 326 304 L 494 304" marker-end="url(#ac)"/>
+  <text class="el" x="414" y="294" text-anchor="middle">2 · prompts/get</text>
+
+  <!-- Black box on right -->
+  <rect x="758" y="182" width="204" height="86" rx="13" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+  <text class="nl" x="860" y="218" text-anchor="middle">Black box</text>
+  <text class="ns" x="860" y="238" text-anchor="middle">may itself call an LLM</text>
+
+  <path class="edge" d="M 666 164 C 714 164 714 210 754 210" marker-end="url(#a)"/>
+  <line class="edge" x1="666" y1="234" x2="754" y2="234" marker-end="url(#a)"/>
+  <path class="edge" d="M 666 304 C 714 304 714 250 754 250" marker-end="url(#a)"/>
+</svg>

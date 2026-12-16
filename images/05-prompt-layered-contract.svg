@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360"
+     role="img" aria-labelledby="t d">
+  <title id="t">The prompt as a layered contract</title>
+  <desc id="d">On the left, instructions stack from durable to transient: System prompt,
+  Developer prompt, and User message. They feed into the LLM, which produces raw output checked
+  by a Schema and format gate. Valid output is delivered; invalid output triggers one repair
+  attempt feeding the validation error back to the LLM.</desc>
+  <style>
+    .ttl  { font-size:12px; font-weight:700; fill:#475569; letter-spacing:.07em; text-transform:uppercase; }
+    .sub  { font-size:11px; fill:#64748b; }
+    .nl   { font-size:13.5px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:11px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:11.5px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2.1; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="960" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Left panel: layered prompt stack -->
+  <rect x="20" y="24" width="276" height="312" rx="16" fill="#f3f5f9" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text class="ttl" x="158" y="50" text-anchor="middle">Layered Prompt Stack</text>
+  <text class="sub" x="158" y="67" text-anchor="middle">durable → transient</text>
+
+  <rect x="44" y="84"  width="228" height="60" rx="11" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+  <text class="nl" x="158" y="110" text-anchor="middle">System prompt</text>
+  <text class="ns" x="158" y="128" text-anchor="middle">identity, standing rules</text>
+
+  <rect x="44" y="170" width="228" height="60" rx="11" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="158" y="196" text-anchor="middle">Developer prompt</text>
+  <text class="ns" x="158" y="214" text-anchor="middle">task, constraints, format</text>
+
+  <rect x="44" y="256" width="228" height="60" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="158" y="282" text-anchor="middle">User message</text>
+  <text class="ns" x="158" y="300" text-anchor="middle">the actual request</text>
+
+  <line class="edge" x1="158" y1="146" x2="158" y2="166" marker-end="url(#a)"/>
+  <line class="edge" x1="158" y1="232" x2="158" y2="252" marker-end="url(#a)"/>
+
+  <!-- Stack -> LLM -->
+  <line class="edge" x1="298" y1="148" x2="348" y2="148" marker-end="url(#a)"/>
+
+  <!-- LLM -->
+  <rect x="352" y="116" width="110" height="64" rx="12" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2.2"/>
+  <text class="nl" x="407" y="153" text-anchor="middle">LLM</text>
+
+  <!-- LLM -> Raw output -->
+  <line class="edge" x1="464" y1="148" x2="504" y2="148" marker-end="url(#a)"/>
+
+  <!-- Raw output -->
+  <rect x="508" y="118" width="116" height="60" rx="11" fill="#64748b" stroke="#334155" stroke-width="2"/>
+  <text class="nl" x="566" y="153" text-anchor="middle">Raw output</text>
+
+  <!-- Raw output -> Gate -->
+  <line class="edge" x1="626" y1="148" x2="664" y2="148" marker-end="url(#a)"/>
+
+  <!-- Schema / format gate (diamond) -->
+  <path d="M 730 98 L 796 148 L 730 198 L 664 148 Z" fill="#ec4899" stroke="#be185d" stroke-width="2.2"/>
+  <text class="nl" x="730" y="144" text-anchor="middle" font-size="12.5">Schema /</text>
+  <text class="nl" x="730" y="161" text-anchor="middle" font-size="12.5">format gate</text>
+
+  <!-- Valid -> Deliver -->
+  <line class="edge" x1="798" y1="148" x2="844" y2="148" marker-end="url(#a)"/>
+  <text class="el" x="821" y="138" text-anchor="middle">valid</text>
+
+  <rect x="848" y="118" width="92" height="60" rx="12" fill="#10b981" stroke="#047857" stroke-width="2.2"/>
+  <text class="nl" x="894" y="153" text-anchor="middle">Deliver</text>
+
+  <!-- Invalid -> Repair -> LLM -->
+  <path class="edge" d="M 730 200 L 730 286 L 678 286" marker-end="url(#a)"/>
+  <text class="el" x="742" y="246">invalid</text>
+
+  <rect x="466" y="254" width="208" height="64" rx="12" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+  <text class="nl" x="570" y="282" text-anchor="middle">One repair attempt</text>
+  <text class="ns" x="570" y="301" text-anchor="middle">validation error fed back</text>
+
+  <path class="edge" d="M 464 286 L 407 286 L 407 184" marker-end="url(#a)" stroke-dasharray="6 4"/>
+</svg>

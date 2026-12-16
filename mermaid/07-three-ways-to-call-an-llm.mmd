@@ -1,0 +1,23 @@
+graph TD
+    U["👤 User Query"] --> Raw["🔧 Raw HTTP\nrequests.post()"]
+    U --> SDK["📦 SDK Client\nOpenAI / Ollama"]
+    U --> FW["🏗️ Framework\nLangChain"]
+
+    Raw --> Payload["📋 Build JSON Payload\nmodel + prompt + tools"]
+    SDK --> Payload
+    FW --> Payload
+
+    Payload -->|"HTTP POST"| LLM["🧠 LLM Endpoint\nhttp://localhost:11434"]
+    LLM -->|"JSON Response"| Parse["📊 Parse Response\nerror check + format"]
+    Parse --> Result["✅ Result"]
+
+    style U fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style Raw fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style SDK fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style FW fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style Payload fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style LLM fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style Parse fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
+    style Result fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

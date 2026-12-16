@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 250" width="980" height="250"
+     role="img" aria-labelledby="t d">
+  <title id="t">MCP authentication and scope gateway</title>
+  <desc id="d">Agent calls the MCP client, which sends the call plus token to a Gateway. The
+  Gateway resolves the token and checks granted versus required scope: if covered, it forwards to
+  the MCP server; if not covered, it returns Denied.</desc>
+  <style>
+    .nl   { font-size:12.5px; font-weight:650; fill:#ffffff; }
+    .el   { font-size:11px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2.1; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="980" height="250" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <rect x="18"  y="90" width="96"  height="60" rx="12" fill="#6366f1" stroke="#4338ca" stroke-width="2.2"/>
+  <text class="nl" x="66"  y="125" text-anchor="middle">Agent</text>
+
+  <rect x="148" y="90" width="112" height="60" rx="12" fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <text class="nl" x="204" y="125" text-anchor="middle">MCP client</text>
+
+  <!-- Gateway diamond -->
+  <path d="M 392 78 L 448 120 L 392 162 L 336 120 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2.2"/>
+  <text class="nl" x="392" y="125" text-anchor="middle">Gateway</text>
+
+  <rect x="480" y="90" width="118" height="60" rx="12" fill="#14b8a6" stroke="#0f766e" stroke-width="2.2"/>
+  <text class="nl" x="539" y="125" text-anchor="middle">Resolve token</text>
+
+  <!-- Scope comparison diamond -->
+  <path d="M 700 66 L 774 120 L 700 174 L 626 120 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2.2"/>
+  <text class="nl" x="700" y="116" text-anchor="middle" font-size="11.5">granted vs</text>
+  <text class="nl" x="700" y="132" text-anchor="middle" font-size="11.5">required scope</text>
+
+  <!-- Covered -> MCP server (top right) -->
+  <rect x="838" y="34"  width="124" height="58" rx="12" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2.2"/>
+  <text class="nl" x="900" y="68"  text-anchor="middle">MCP server</text>
+
+  <!-- Not covered -> Denied (bottom right) -->
+  <rect x="838" y="156" width="124" height="58" rx="29" fill="#ef4444" stroke="#b91c1c" stroke-width="2.2"/>
+  <text class="nl" x="900" y="190" text-anchor="middle">Denied</text>
+
+  <!-- Arrows -->
+  <line class="edge" x1="116" y1="120" x2="144" y2="120" marker-end="url(#a)"/>
+
+  <line class="edge" x1="262" y1="120" x2="332" y2="120" marker-end="url(#a)"/>
+  <text class="el" x="297" y="109" text-anchor="middle">call + token</text>
+
+  <line class="edge" x1="450" y1="120" x2="476" y2="120" marker-end="url(#a)"/>
+  <line class="edge" x1="600" y1="120" x2="622" y2="120" marker-end="url(#a)"/>
+
+  <path class="edge" d="M 744 96  L 786 63  L 834 63"  marker-end="url(#a)"/>
+  <text class="el" x="794" y="53" text-anchor="middle">covered</text>
+
+  <path class="edge" d="M 744 144 L 786 185 L 834 185" marker-end="url(#a)"/>
+  <text class="el" x="786" y="204" text-anchor="middle">not covered</text>
+</svg>

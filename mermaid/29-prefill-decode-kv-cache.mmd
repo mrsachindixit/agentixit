@@ -1,0 +1,18 @@
+graph LR
+    subgraph PREFILL["🐘 Prefill — pay once, pay big"]
+        P["Entire prompt\n(system + tools + history)"] --> KV[("KV-cache\ngrows with\ncontext length")]
+    end
+    subgraph DECODE["🐇 Decode — cheap per token"]
+        KV --> T1["token"] --> T2["token"] --> T3["…"]
+    end
+    PC["♻️ Prefix cache hit\n(unchanged prompt head)"] -.->|skips most of prefill| KV
+
+    style P fill:#3B82F6,stroke:#1E40AF,color:#fff
+    style T1 fill:#06B6D4,stroke:#0E7490,color:#fff
+    style T2 fill:#06B6D4,stroke:#0E7490,color:#fff
+    style T3 fill:#06B6D4,stroke:#0E7490,color:#fff
+    style PREFILL fill:#FEF3C7,stroke:#B45309,stroke-width:2px
+    style DECODE fill:#D1FAE5,stroke:#047857,stroke-width:2px
+    style KV fill:#8B5CF6,stroke:#6D28D9,color:#fff
+    style PC fill:#10B981,stroke:#047857,color:#fff
+    linkStyle default stroke:#475569,stroke-width:2px

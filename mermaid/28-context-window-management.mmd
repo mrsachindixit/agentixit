@@ -1,0 +1,21 @@
+graph LR
+    Full["📜 Full\nHistory"] --> SW["✂️ Sliding\nWindow"]
+    SW --> Recent["📋 Keep Last\nN Messages"]
+    Full --> Sum["🗜️ Summarize\nOlder Context"]
+    Sum --> Compact["📄 Compact\nSummary"]
+    Recent --> CW["🧠 Context\nWindow"]
+    Compact --> CW
+    CW --> LLM["🧠 LLM\nCall"]
+
+    Ext[("🗄️ External\nKnowledge Store")] -.->|"retrieve\non demand"| CW
+
+    style Full fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style SW fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style Recent fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style Sum fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style Compact fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style CW fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style LLM fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style Ext fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

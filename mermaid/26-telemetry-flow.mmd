@@ -1,0 +1,29 @@
+graph LR
+    subgraph RUN["🤖 One agent run"]
+        REQ["Request"] --> SP1["Span: LLM call\n(tokens, latency)"]
+        SP1 --> SP2["Span: tool call\n(args, result, status)"]
+        SP2 --> SP3["Span: retrieval\n(query, chunks, scores)"]
+        SP3 --> RESP["Response"]
+    end
+    SP1 & SP2 & SP3 -->|OpenTelemetry| COL["📥 Collector"]
+    COL --> TR["🔍 Traces\n(why did step 7 happen?)"]
+    COL --> MET["📈 Metrics\n(latency, cost, success rate)"]
+    MET --> SLO["🎯 SLO check"]
+    SLO -->|breach| ALERT["🚨 Alert / page"]
+    TR --> EVAL["🧪 Sampled into\neval set"]
+    EVAL --> REG["Regression case for\nnext deploy"]
+
+    style REQ fill:#6366F1,stroke:#4338CA,color:#fff
+    style SP1 fill:#8B5CF6,stroke:#6D28D9,color:#fff
+    style SP2 fill:#8B5CF6,stroke:#6D28D9,color:#fff
+    style SP3 fill:#8B5CF6,stroke:#6D28D9,color:#fff
+    style RESP fill:#06B6D4,stroke:#0E7490,color:#fff
+    style TR fill:#14B8A6,stroke:#0F766E,color:#fff
+    style MET fill:#F59E0B,stroke:#B45309,color:#fff
+    style SLO fill:#EC4899,stroke:#BE185D,color:#fff
+    style EVAL fill:#F97316,stroke:#C2410C,color:#fff
+    style RUN fill:#F1F5F9,stroke:#64748B,stroke-width:2px
+    style COL fill:#3B82F6,stroke:#1E40AF,color:#fff
+    style ALERT fill:#EF4444,stroke:#B91C1C,color:#fff
+    style REG fill:#10B981,stroke:#047857,color:#fff
+    linkStyle default stroke:#475569,stroke-width:2px

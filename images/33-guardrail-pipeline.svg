@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 260" width="980" height="260"
+     role="img" aria-labelledby="t d">
+  <title id="t">Guardrail pipeline</title>
+  <desc id="d">Eight stages left to right: User Input, PII Filter, Injection Detector, Input
+  Validation, LLM Processing, Output Filter, Bias Check, and Safe Output. PII Filter, Injection
+  Detector, and Output Filter can each block and route down to Rejected.</desc>
+  <style>
+    .nl   { font-size:11.5px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:10px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:10.5px; font-weight:600; fill:#b91c1c; }
+    .edge { stroke:#475569; stroke-width:2; fill:none; }
+    .blk  { stroke:#dc2626; stroke-width:1.9; stroke-dasharray:5 4; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="980" height="260" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#dc2626"/></marker>
+  </defs>
+
+  <!-- 8 stages (w=98, gap=22 -> 8*98 + 7*22 = 784+154 = 938, margin 21) -->
+  <rect x="21"  y="38" width="98" height="64" rx="11" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+  <text class="nl" x="70"  y="66" text-anchor="middle">User</text>
+  <text class="nl" x="70"  y="83" text-anchor="middle">Input</text>
+
+  <rect x="141" y="38" width="98" height="64" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="190" y="66" text-anchor="middle">PII</text>
+  <text class="nl" x="190" y="83" text-anchor="middle">Filter</text>
+
+  <rect x="261" y="38" width="98" height="64" rx="11" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+  <text class="nl" x="310" y="66" text-anchor="middle">Injection</text>
+  <text class="nl" x="310" y="83" text-anchor="middle">Detector</text>
+
+  <rect x="381" y="38" width="98" height="64" rx="11" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="430" y="66" text-anchor="middle">Input</text>
+  <text class="nl" x="430" y="83" text-anchor="middle">Validation</text>
+
+  <rect x="501" y="38" width="98" height="64" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="550" y="66" text-anchor="middle">LLM</text>
+  <text class="ns" x="550" y="83" text-anchor="middle">Processing</text>
+
+  <rect x="621" y="38" width="98" height="64" rx="11" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="670" y="66" text-anchor="middle">Output</text>
+  <text class="nl" x="670" y="83" text-anchor="middle">Filter</text>
+
+  <rect x="741" y="38" width="98" height="64" rx="11" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="790" y="66" text-anchor="middle">Bias</text>
+  <text class="nl" x="790" y="83" text-anchor="middle">Check</text>
+
+  <rect x="861" y="38" width="98" height="64" rx="32" fill="#10b981" stroke="#047857" stroke-width="2.2"/>
+  <text class="nl" x="910" y="66" text-anchor="middle">Safe</text>
+  <text class="nl" x="910" y="83" text-anchor="middle">Output</text>
+
+  <!-- Spine arrows -->
+  <line class="edge" x1="121" y1="70" x2="137" y2="70" marker-end="url(#a)"/>
+  <line class="edge" x1="241" y1="70" x2="257" y2="70" marker-end="url(#a)"/>
+  <line class="edge" x1="361" y1="70" x2="377" y2="70" marker-end="url(#a)"/>
+  <line class="edge" x1="481" y1="70" x2="497" y2="70" marker-end="url(#a)"/>
+  <line class="edge" x1="601" y1="70" x2="617" y2="70" marker-end="url(#a)"/>
+  <line class="edge" x1="721" y1="70" x2="737" y2="70" marker-end="url(#a)"/>
+  <line class="edge" x1="841" y1="70" x2="857" y2="70" marker-end="url(#a)"/>
+
+  <!-- Block bus to Rejected -->
+  <line class="blk" x1="190" y1="104" x2="190" y2="152"/>
+  <line class="blk" x1="310" y1="104" x2="310" y2="152"/>
+  <line class="blk" x1="670" y1="104" x2="670" y2="152"/>
+  <line class="blk" x1="190" y1="152" x2="670" y2="152"/>
+  <line class="blk" x1="430" y1="152" x2="430" y2="188" marker-end="url(#ar)"/>
+
+  <text class="el" x="200" y="132">Block</text>
+  <text class="el" x="320" y="132">Block</text>
+  <text class="el" x="680" y="132">Block</text>
+
+  <rect x="356" y="192" width="148" height="48" rx="24" fill="#dc2626" stroke="#991b1b" stroke-width="2.2"/>
+  <text class="nl" x="430" y="221" text-anchor="middle" font-size="13">Rejected</text>
+</svg>

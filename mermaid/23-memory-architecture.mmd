@@ -1,0 +1,36 @@
+graph TB
+    subgraph SHORT["⚡ Short-Term Memory"]
+        Conv["💬 Conversation\nHistory"]
+        Ctx["📋 Context\nWindow"]
+        Thread["🧵 Thread\nState"]
+    end
+
+    subgraph LONG["💾 Long-Term Memory"]
+        DB[("🗄️ Database\nSQL / NoSQL")]
+        VStore[("🔢 Vector\nStore")]
+        Files["📁 Files\nJSON / Markdown"]
+    end
+
+    Agent["🤖 Agent"] -->|"Read/Write"| Conv
+    Agent -->|"Manages"| Ctx
+    Conv -->|"Sliding Window\nSummarize"| Ctx
+
+    Agent -->|"Persist"| DB
+    Agent -->|"Embed & Store"| VStore
+    Agent -->|"Log & Checkpoint"| Files
+
+    DB -->|"Retrieve"| Agent
+    VStore -->|"Similarity\nSearch"| Agent
+    Files -->|"Restore\nState"| Agent
+
+    style Agent fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style Conv fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style Ctx fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style Thread fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style DB fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style VStore fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style Files fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
+    style SHORT fill:#FEF3C7,stroke:#F59E0B,stroke-width:3px
+    style LONG fill:#DBEAFE,stroke:#3B82F6,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

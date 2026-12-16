@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" width="900" height="150"
+     role="img" aria-labelledby="t d">
+  <title id="t">Multi-agent pipeline</title>
+  <desc id="d">Five specialized roles connected in sequence: Planner, Researcher, Critic,
+  Executor, and Output.</desc>
+  <style>
+    .nl   { font-size:14px; font-weight:650; fill:#ffffff; }
+    .edge { stroke:#475569; stroke-width:2.2; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="900" height="150" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <rect x="24"  y="42" width="136" height="66" rx="12" fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <text class="nl" x="92"  y="80" text-anchor="middle">Planner</text>
+
+  <rect x="204" y="42" width="136" height="66" rx="12" fill="#f59e0b" stroke="#b45309" stroke-width="2.2"/>
+  <text class="nl" x="272" y="80" text-anchor="middle">Researcher</text>
+
+  <rect x="384" y="42" width="136" height="66" rx="12" fill="#ec4899" stroke="#be185d" stroke-width="2.2"/>
+  <text class="nl" x="452" y="80" text-anchor="middle">Critic</text>
+
+  <rect x="564" y="42" width="136" height="66" rx="12" fill="#10b981" stroke="#047857" stroke-width="2.2"/>
+  <text class="nl" x="632" y="80" text-anchor="middle">Executor</text>
+
+  <rect x="744" y="42" width="132" height="66" rx="33" fill="#6366f1" stroke="#4338ca" stroke-width="2.2"/>
+  <text class="nl" x="810" y="80" text-anchor="middle">Output</text>
+
+  <line class="edge" x1="162" y1="75" x2="200" y2="75" marker-end="url(#a)"/>
+  <line class="edge" x1="342" y1="75" x2="380" y2="75" marker-end="url(#a)"/>
+  <line class="edge" x1="522" y1="75" x2="560" y2="75" marker-end="url(#a)"/>
+  <line class="edge" x1="702" y1="75" x2="740" y2="75" marker-end="url(#a)"/>
+</svg>

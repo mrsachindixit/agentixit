@@ -1,0 +1,31 @@
+graph LR
+    subgraph CONSUME["🔽 Client side"]
+        APP["🤖 Agent"] --> FW["🔌 MCP client"]
+    end
+
+    subgraph PRIMS["🔼 Server side"]
+        T["🔧 @mcp.tool"]
+        R["📄 @mcp.resource"]
+        P["📝 @mcp.prompt"]
+    end
+
+    FW -->|"1️⃣ discover"| CATALOG["🗂️ Catalog<br/>tools/list · resources/list · prompts/list"]
+    FW ==>|"2️⃣ tools/call"| T
+    FW ==>|"2️⃣ resources/read"| R
+    FW ==>|"2️⃣ prompts/get"| P
+
+    T --> BOX
+    R --> BOX
+    P --> BOX
+    BOX["⬛ Black box<br/>may itself call an LLM"]
+
+    style APP fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style FW fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style CATALOG fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
+    style T fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style R fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style P fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style BOX fill:#334155,stroke:#0F172A,color:#fff,stroke-width:3px
+    style CONSUME fill:#EEF2FF,stroke:#4338CA,stroke-width:2px
+    style PRIMS fill:#F5F3FF,stroke:#6D28D9,stroke-width:2px
+    linkStyle default stroke:#475569,stroke-width:2px

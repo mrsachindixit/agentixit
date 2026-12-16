@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390"
+     role="img" aria-labelledby="t d">
+  <title id="t">LangGraph state graph with checkpointer</title>
+  <desc id="d">START enters Node A (Plan), moves to Node B (Research), and reaches a Route
+  decision diamond. If ready, it goes straight to Node D (Execute) and END. If needs review, it
+  goes to Node C (Review), which either loops back to revise at Node A or approves into Node D.
+  A Checkpointer (InMemorySaver) at the bottom persists state at Nodes A, B, C, and D.</desc>
+  <style>
+    .nl   { font-size:13px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:11px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:11px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2.1; fill:none; }
+    .cp   { stroke:#14b8a6; stroke-width:1.8; stroke-dasharray:5 4; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="960" height="390" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#14b8a6"/></marker>
+  </defs>
+
+  <!-- START -->
+  <rect x="20" y="96" width="88" height="48" rx="24" fill="#10b981" stroke="#047857" stroke-width="2.2"/>
+  <text class="nl" x="64" y="125" text-anchor="middle">START</text>
+
+  <!-- Node A: Plan -->
+  <rect x="148" y="88" width="124" height="64" rx="11" fill="#3b82f6" stroke="#1e40af" stroke-width="2.2"/>
+  <text class="nl" x="210" y="116" text-anchor="middle">Node A</text>
+  <text class="ns" x="210" y="134" text-anchor="middle">Plan</text>
+
+  <!-- Node B: Research -->
+  <rect x="312" y="88" width="124" height="64" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2.2"/>
+  <text class="nl" x="374" y="116" text-anchor="middle">Node B</text>
+  <text class="ns" x="374" y="134" text-anchor="middle">Research</text>
+
+  <!-- Route? diamond -->
+  <path d="M 530 74 L 586 120 L 530 166 L 474 120 Z" fill="#ec4899" stroke="#be185d" stroke-width="2.2"/>
+  <text class="nl" x="530" y="125" text-anchor="middle">Route?</text>
+
+  <!-- Node C: Review (below Route) -->
+  <rect x="468" y="206" width="124" height="60" rx="11" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2.2"/>
+  <text class="nl" x="530" y="232" text-anchor="middle">Node C</text>
+  <text class="ns" x="530" y="250" text-anchor="middle">Review</text>
+
+  <!-- Node D: Execute -->
+  <rect x="688" y="88" width="124" height="64" rx="11" fill="#ef4444" stroke="#b91c1c" stroke-width="2.2"/>
+  <text class="nl" x="750" y="116" text-anchor="middle">Node D</text>
+  <text class="ns" x="750" y="134" text-anchor="middle">Execute</text>
+
+  <!-- END -->
+  <rect x="852" y="96" width="88" height="48" rx="24" fill="#6366f1" stroke="#4338ca" stroke-width="2.2"/>
+  <text class="nl" x="896" y="125" text-anchor="middle">END</text>
+
+  <!-- Forward edges -->
+  <line class="edge" x1="110" y1="120" x2="144" y2="120" marker-end="url(#a)"/>
+  <line class="edge" x1="274" y1="120" x2="308" y2="120" marker-end="url(#a)"/>
+  <line class="edge" x1="438" y1="120" x2="472" y2="120" marker-end="url(#a)"/>
+  <line class="edge" x1="588" y1="120" x2="684" y2="120" marker-end="url(#a)"/>
+  <text class="el" x="636" y="109" text-anchor="middle">ready</text>
+  <line class="edge" x1="814" y1="120" x2="848" y2="120" marker-end="url(#a)"/>
+
+  <!-- Route -> needs review -> Node C -->
+  <line class="edge" x1="530" y1="168" x2="530" y2="202" marker-end="url(#a)"/>
+  <text class="el" x="542" y="190">needs review</text>
+
+  <!-- Node C -> approve -> Node D -->
+  <path class="edge" d="M 594 236 L 732 236 L 732 156" marker-end="url(#a)"/>
+  <text class="el" x="664" y="226" text-anchor="middle">approve</text>
+
+  <!-- Node C -> revise -> Node A (up & over the top cleanly!) -->
+  <path class="edge" d="M 466 236 L 210 236 L 210 156" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text class="el" x="336" y="226" text-anchor="middle">revise</text>
+
+  <!-- Checkpointer bar at bottom -->
+  <rect x="374" y="314" width="212" height="58" rx="11" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="480" y="339" text-anchor="middle">Checkpointer</text>
+  <text class="ns" x="480" y="357" text-anchor="middle">InMemorySaver</text>
+
+  <!-- Dashed bus saving state at each node -->
+  <line class="cp" x1="176" y1="292" x2="770" y2="292"/>
+  <line class="cp" x1="480" y1="314" x2="480" y2="292"/>
+  <line class="cp" x1="176" y1="292" x2="176" y2="156" marker-end="url(#at)"/>
+  <line class="cp" x1="374" y1="292" x2="374" y2="156" marker-end="url(#at)"/>
+  <line class="cp" x1="530" y1="292" x2="530" y2="270" marker-end="url(#at)"/>
+  <line class="cp" x1="770" y1="292" x2="770" y2="156" marker-end="url(#at)"/>
+  <text class="el" x="656" y="346" fill="#0f766e">saves state at each node</text>
+</svg>

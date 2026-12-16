@@ -1,0 +1,22 @@
+graph LR
+    Input["📥 Input"] --> P1["📝 Prompt₁\nExtract"]
+    P1 --> O1["📤 Output₁"]
+    O1 --> P2["📝 Prompt₂\nAnalyze"]
+    P2 --> O2["📤 Output₂"]
+    O2 --> P3["📝 Prompt₃\nSynthesize"]
+    P3 --> Final["✅ Final\nResult"]
+
+    RAG1["🗄️ RAG\nContext"] -.->|"Grounds"| P2
+    Tools1["🔧 Tool\nCall"] -.->|"Enriches"| P3
+
+    style Input fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style P1 fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style O1 fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
+    style P2 fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style O2 fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
+    style P3 fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style Final fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style RAG1 fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:2px
+    style Tools1 fill:#10B981,stroke:#047857,color:#fff,stroke-width:2px
+
+    linkStyle default stroke:#475569,stroke-width:2px

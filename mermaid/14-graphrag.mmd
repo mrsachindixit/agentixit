@@ -1,0 +1,22 @@
+graph TD
+    subgraph BUILD["🏗️ Build (offline)"]
+        SRC["📚 Documents"] --> EXT["🔬 Entity +\nRelation extraction"]
+        EXT --> TRIP["🔗 Triples\n(subj→pred→obj)"]
+        TRIP --> KGDB[("🕸️ Knowledge\nGraph")]
+    end
+    subgraph QUERY["🔎 Query (online)"]
+        NLQ["❓ NL question"] --> CYPH["🧠 LLM →\ngraph query"]
+        CYPH --> SUB["🌐 Retrieve\nsubgraph"]
+        KGDB --> SUB
+        SUB --> GEN["✅ Grounded\nanswer"]
+    end
+
+    style SRC fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:2px
+    style EXT fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:2px
+    style TRIP fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:2px
+    style KGDB fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style NLQ fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:2px
+    style CYPH fill:#F97316,stroke:#C2410C,color:#fff,stroke-width:2px
+    style SUB fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
+    style GEN fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    linkStyle default stroke:#475569,stroke-width:2px

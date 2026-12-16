@@ -1,0 +1,18 @@
+graph LR
+    Dev["👨‍💻 Developer"] -->|"Code"| Repo["📦 Repository"]
+    Repo -->|"Trigger"| CI["⚙️ CI Pipeline"]
+    CI -->|"Tests"| QA{"✅ Tests\nPass?"}
+    QA -->|"Yes"| Deploy["🚀 Deployment"]
+    QA -->|"No"| Dev
+    Deploy -->|"Monitor"| Metrics["📊 Metrics"]
+    Metrics -->|"Alert"| Ops["🔔 Operations"]
+
+    style Dev fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style Repo fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style CI fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style QA fill:#EC4899,stroke:#BE185D,color:#fff,stroke-width:3px
+    style Deploy fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style Metrics fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style Ops fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+
+    linkStyle default stroke:#475569,stroke-width:2px

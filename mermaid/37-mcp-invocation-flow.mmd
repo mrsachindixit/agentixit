@@ -1,0 +1,23 @@
+graph TB
+    AGENT["🤖 Your agent"] --> SEL{"🧠 LLM picks the tool"}
+    SEL -->|"⛔ unchanged by MCP"| CLIENT["🔌 MCP client"]
+    CAT["🗂️ Catalog<br/>tools/list · resources/list · prompts/list"]
+    CLIENT -->|"discover"| CAT
+    CAT -->|"schemas"| CLIENT
+    CLIENT -->|"✅ the standardized wire"| SERVER["📦 MCP server"]
+    SERVER --> WORK["⚙️ Request-response<br/>parsing · retries · auth"]
+    WORK --> TARGET["🎯 Vendor API · database · files"]
+
+    WORK -.-> DESK["🖥️ Desktop app<br/>user pays"]
+    WORK -.-> ENT["🏢 Enterprise workflow<br/>you pay"]
+
+    style AGENT fill:#6366F1,stroke:#4338CA,color:#fff,stroke-width:3px
+    style SEL fill:#F59E0B,stroke:#B45309,color:#fff,stroke-width:3px
+    style CLIENT fill:#3B82F6,stroke:#1E40AF,color:#fff,stroke-width:3px
+    style CAT fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:3px
+    style SERVER fill:#8B5CF6,stroke:#6D28D9,color:#fff,stroke-width:3px
+    style WORK fill:#EF4444,stroke:#B91C1C,color:#fff,stroke-width:3px
+    style TARGET fill:#10B981,stroke:#047857,color:#fff,stroke-width:3px
+    style DESK fill:#D1FAE5,stroke:#047857,stroke-width:2px
+    style ENT fill:#FEE2E2,stroke:#B91C1C,stroke-width:2px
+    linkStyle default stroke:#475569,stroke-width:2px

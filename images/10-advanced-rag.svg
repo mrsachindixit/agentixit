@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430"
+     role="img" aria-labelledby="t d">
+  <title id="t">Advanced RAG pipeline</title>
+  <desc id="d">User Query passes through Query Rewriting to Multi-Source Retrieval across Vector
+  Store, Knowledge Graph, and BM25 Keyword search. Results are merged, reranked by a
+  cross-encoder, filtered to Top-K, passed to LLM Generate, and checked by an LLM Judge. If
+  relevant, Final Answer is emitted; if not, the flow loops back to Query Rewriting.</desc>
+  <style>
+    .nl   { font-size:12.5px; font-weight:650; fill:#ffffff; }
+    .ns   { font-size:10.5px; fill:#ffffff; opacity:.9; }
+    .el   { font-size:11px; fill:#5b6b7f; font-style:italic; }
+    .edge { stroke:#475569; stroke-width:2; fill:none; }
+    text  { font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  </style>
+  <rect id="ground" x="0" y="0" width="980" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#475569"/></marker>
+  </defs>
+
+  <!-- Top row: Query -> Query Rewriting -> Multi-Source -> 3 stores -> Merge -->
+  <rect x="20"  y="128" width="110" height="58" rx="29" fill="#6366f1" stroke="#4338ca" stroke-width="2.2"/>
+  <text class="nl" x="75"  y="153" text-anchor="middle">User</text>
+  <text class="nl" x="75"  y="170" text-anchor="middle">Query</text>
+
+  <rect x="166" y="128" width="118" height="58" rx="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text class="nl" x="225" y="153" text-anchor="middle">Query</text>
+  <text class="nl" x="225" y="170" text-anchor="middle">Rewriting</text>
+
+  <rect x="320" y="128" width="128" height="58" rx="11" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text class="nl" x="384" y="153" text-anchor="middle">Multi-Source</text>
+  <text class="nl" x="384" y="170" text-anchor="middle">Retrieval</text>
+
+  <!-- 3 retrieval sources -->
+  <rect x="498" y="34"  width="136" height="54" rx="10" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+  <text class="nl" x="566" y="66"  text-anchor="middle">Vector Store</text>
+
+  <rect x="498" y="130" width="136" height="54" rx="10" fill="#ec4899" stroke="#be185d" stroke-width="2"/>
+  <text class="nl" x="566" y="162" text-anchor="middle">Knowledge Graph</text>
+
+  <rect x="498" y="226" width="136" height="54" rx="10" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+  <text class="nl" x="566" y="258" text-anchor="middle">BM25 Keyword</text>
+
+  <!-- Merge Results -->
+  <rect x="684" y="128" width="116" height="58" rx="11" fill="#64748b" stroke="#334155" stroke-width="2"/>
+  <text class="nl" x="742" y="153" text-anchor="middle">Merge</text>
+  <text class="nl" x="742" y="170" text-anchor="middle">Results</text>
+
+  <!-- Reranker -->
+  <rect x="836" y="128" width="124" height="58" rx="11" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+  <text class="nl" x="898" y="152" text-anchor="middle">Reranker</text>
+  <text class="ns" x="898" y="170" text-anchor="middle">Cross-Encoder</text>
+
+  <!-- Arrows top row -->
+  <line class="edge" x1="132" y1="157" x2="162" y2="157" marker-end="url(#a)"/>
+  <line class="edge" x1="286" y1="157" x2="316" y2="157" marker-end="url(#a)"/>
+
+  <path class="edge" d="M 450 144 C 472 144 472 61 494 61" marker-end="url(#a)"/>
+  <line class="edge" x1="450" y1="157" x2="494" y2="157" marker-end="url(#a)"/>
+  <path class="edge" d="M 450 170 C 472 170 472 253 494 253" marker-end="url(#a)"/>
+
+  <path class="edge" d="M 636 61  C 660 61  660 144 680 144" marker-end="url(#a)"/>
+  <line class="edge" x1="636" y1="157" x2="680" y2="157" marker-end="url(#a)"/>
+  <path class="edge" d="M 636 253 C 660 253 660 170 680 170" marker-end="url(#a)"/>
+
+  <line class="edge" x1="802" y1="157" x2="832" y2="157" marker-end="url(#a)"/>
+
+  <!-- Bottom row (right to left from Reranker -> Top-K -> LLM -> Judge -> Final Answer) -->
+  <rect x="836" y="316" width="124" height="58" rx="11" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text class="nl" x="898" y="341" text-anchor="middle">Top-K</text>
+  <text class="nl" x="898" y="358" text-anchor="middle">Filtered</text>
+
+  <rect x="656" y="316" width="136" height="58" rx="11" fill="#ef4444" stroke="#b91c1c" stroke-width="2.2"/>
+  <text class="nl" x="724" y="341" text-anchor="middle">LLM</text>
+  <text class="nl" x="724" y="358" text-anchor="middle">Generate</text>
+
+  <!-- LLM Judge diamond -->
+  <path d="M 526 296 L 604 345 L 526 394 L 448 345 Z" fill="#ec4899" stroke="#be185d" stroke-width="2.2"/>
+  <text class="nl" x="526" y="341" text-anchor="middle" font-size="12">LLM Judge</text>
+  <text class="ns" x="526" y="358" text-anchor="middle">Relevant?</text>
+
+  <!-- Final Answer -->
+  <rect x="266" y="316" width="132" height="58" rx="29" fill="#06b6d4" stroke="#0e7490" stroke-width="2.2"/>
+  <text class="nl" x="332" y="349" text-anchor="middle">Final Answer</text>
+
+  <!-- Arrows bottom row -->
+  <line class="edge" x1="898" y1="188" x2="898" y2="312" marker-end="url(#a)"/>
+  <line class="edge" x1="834" y1="345" x2="796" y2="345" marker-end="url(#a)"/>
+  <line class="edge" x1="654" y1="345" x2="608" y2="345" marker-end="url(#a)"/>
+
+  <!-- Yes -> Final Answer -->
+  <line class="edge" x1="446" y1="345" x2="402" y2="345" marker-end="url(#a)"/>
+  <text class="el" x="424" y="334" text-anchor="middle">Yes</text>
+
+  <!-- No -> loop back to Query Rewriting -->
+  <path class="edge" d="M 526 396 L 526 414 L 225 414 L 225 190" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text class="el" x="372" y="407" text-anchor="middle">No — rewrite &amp; retry</text>
+</svg>
