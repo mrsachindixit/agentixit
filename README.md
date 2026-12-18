@@ -757,6 +757,16 @@ LLM API calls are expensive; local models require significant compute. Trade-off
 
 
 ### Safety and Guardrails
+When it comes to Security aspects of Agents, most of the traditional techniques apply and in some cases the agentic way of working opens up new areas for us to secure.
+
+The first bucket around security is that for any piece of software that we write, we have to create authentication on it and create role-based authorisation. This applies to agents as well. We need to make sure that, given an agent, it has clear access endpoints with authorization and roles enforced, as we would do for any web-based endpoint.
+
+Then there is a second category on input sanitisation, output sanitisation, memory leaks or overflows. We have seen these at work for web app or a web service era. So all of these checks  apply to agents since at its core it's still a web service doing request-response over the internet. Both of the points above might sound trivial, but in many cases the "agentic agentic" chants make people take their eye off the technology basics that power agents. 
+
+The third category where we are in a different playground is that an agent has reasoning and autonomy. Also, there can be some sort of handoff that can potentially happen between multi-agents or humans based on how it has been designed. This gives us a new surface area on which security controls will have to be applied.  
+
+That leaves us with one core area of LLM itself. No matter what progress we do in the field the fact that LLMs are also instruction processing engines, we will have different/new mechanics in which attacks can play out. Today the established and known pattern is prompt injection, which is parallel to a web service where SQL injection can happen. But there can also be prompt poisoning (indirect prompt injection or data/context poisoning) whose whole purpose is to confuse/misdirect/hallucinate an agent into not doing its proper job. Given that in many cases agents orchestrate other agents and together they can be using models from different families, generations and capabilities, we can see that it can be a nuanced problem to solve. Add to the complexity if we have multimodality to this recipe, say a voice agent that does some business functionality and generates files to be sent back!
+
 
 **Safety measures:**
 "Prompt injection, prompt leaking, adversarial prompts"
